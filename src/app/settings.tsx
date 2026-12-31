@@ -5,11 +5,13 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, SettingRow, TextLink, LeaveRelationship } from '@/components/honey-ui';
 import { Page } from '@/components/page';
+import { useAuth } from '@/auth';
 import { AvatarPhoto } from '@/components/photo';
 import { useAppState } from '@/state';
 
 export default function Settings() {
   const { firstName, love } = useAppState();
+  const { signOut } = useAuth();
   const [sheet, setSheet] = useState(false);
   return (
     <Page
@@ -40,8 +42,9 @@ export default function Settings() {
           <Text style={styles.sheetTitle}>Te déconnecter ?</Text>
           <Text style={styles.compact}>Tu pourras te reconnecter quand tu veux. Vos souvenirs restent en sécurité.</Text>
           <Button
-            onPress={() => {
+            onPress={async () => {
               setSheet(false);
+              await signOut();
               router.dismissAll();
               router.replace('/');
             }}>
