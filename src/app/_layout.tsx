@@ -58,7 +58,7 @@ export default function RootLayout() {
 const PRIVATE_SCREENS = [
   '(tabs)', 'photo', 'invite', 'invitation-sent', 'connected', 'notifications', 'hello', 'hello-send', 'hello-sent', 'hello-received',
   'date-type', 'date-name', 'date-when', 'date-edit', 'date-success', 'date-received', 'daily-question',
-  'settings', 'settings-name', 'settings-photo', 'settings-leave', 'settings-end',
+  'settings', 'settings-name', 'settings-photo', 'photo-crop', 'settings-leave', 'settings-end',
 ];
 
 function Navigator() {

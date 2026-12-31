@@ -1,23 +1,25 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
+import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { Illus } from '@/components/page';
 import { useAppState } from '@/state';
 
-export function usePhotoPicker() {
-  const { update } = useAppState();
-  const keep = (r: ImagePicker.ImagePickerResult) => {
-    if (!r.canceled) update({ photo: r.assets[0].uri });
-    return !r.canceled;
+/** Picks a photo, then opens the circle crop; `next` is where to go once it is validated (default: back). */
+export function usePhotoPicker(next?: string) {
+  const crop = (r: ImagePicker.ImagePickerResult) => {
+    if (r.canceled) return;
+    const { uri, width, height } = r.assets[0];
+    router.push({ pathname: '/photo-crop', params: { uri, width, height, ...(next && { next }) } });
   };
   return {
     take: async () => {
       const p = await ImagePicker.requestCameraPermissionsAsync();
-      return p.granted ? keep(await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect: [1, 1], quality: 0.8 })) : false;
+      if (p.granted) crop(await ImagePicker.launchCameraAsync({ cameraType: ImagePicker.CameraType.front, quality: 1 }));
     },
-    gallery: async () => keep(await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1], quality: 0.8 })),
+    gallery: async () => crop(await ImagePicker.launchImageLibraryAsync({ quality: 1 })),
   };
 }
 
