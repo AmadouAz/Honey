@@ -2,18 +2,23 @@ import { router } from 'expo-router';
 
 import { Button, TextLink } from '@/components/honey-ui';
 import { Body, H1, Illus, Page } from '@/components/page';
+import { askForNotifications } from '@/notifications';
 import { useAppState } from '@/state';
 
 export default function InvitationSent() {
   const { love } = useAppState();
   const end = () => router.replace('/home');
+  const allow = async () => {
+    await askForNotifications();
+    end();
+  };
   return (
     <Page
       back={false}
       center
       footer={
         <>
-          <Button onPress={end}>Oui, me prévenir</Button>
+          <Button onPress={allow}>Oui, me prévenir</Button>
           <TextLink onPress={end}>Plus tard</TextLink>
         </>
       }>
