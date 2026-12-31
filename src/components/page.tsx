@@ -12,6 +12,7 @@ const ILLUSTRATIONS = {
   device: require('../../assets/images/illus/appareil.png'),
   plane: require('../../assets/images/illus/avion.png'),
   hearts: require('../../assets/images/illus/coeurs.png'),
+  twoHearts: require('../../assets/images/illus/two-hearts.png'),
   dizzyPot: require('../../assets/images/illus/pot-etourdi.png'),
   joyfulPot: require('../../assets/images/illus/pot-joie.png'),
   brokenHeart: require('../../assets/images/illus/coeur-brise.png'),

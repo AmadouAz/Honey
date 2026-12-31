@@ -27,7 +27,7 @@ export default function Welcome() {
           </Button>
           <View style={styles.signIn}>
             <Text style={styles.tagline16}>Tu as déjà un compte ?</Text>
-            <Text accessibilityRole="link" onPress={() => router.push('/account')} style={styles.linkColor}>
+            <Text accessibilityRole="link" onPress={() => router.push('/sign-in')} style={styles.linkColor}>
               Se connecter
             </Text>
           </View>
