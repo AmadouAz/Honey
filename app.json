@@ -8,16 +8,21 @@
     "scheme": "coupleapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.belou.honey"
+      "bundleIdentifier": "com.belou.honey",
+      "usesAppleSignIn": true
     },
     "android": {
+      "package": "com.belou.honey",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "server",
@@ -34,6 +39,13 @@
         }
       ],
       "react-native-edge-to-edge",
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.743482096704-0bnnh9fm9ikv2tqalv42cb8g6fe58uo8"
+        }
+      ],
       [
         "expo-image-picker",
         {
@@ -46,6 +58,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "03d751ce-367d-4778-9dc4-371aa621cc19"
+      }
     }
   }
 }

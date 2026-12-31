@@ -15,7 +15,7 @@ export default function Love() {
     router.push('/since');
   };
   return (
-    <Page step={[2, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
+    <Page pinFooter step={[2, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
       <H1>💞 Et ton amour ?</H1>
       <Body>Comment s’appelle ta moitié ?</Body>
       <Field label="Le prénom de ton amour" placeholder="Ex. Koffi" value={value} onChangeText={(t) => { setValue(t); setError(undefined); }} error={error} autoFocus returnKeyType="next" onSubmitEditing={proceed} />

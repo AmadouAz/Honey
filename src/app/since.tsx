@@ -16,7 +16,7 @@ export default function Since() {
     router.push('/question');
   };
   return (
-    <Page step={[3, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
+    <Page pinFooter step={[3, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
       <H1>📖 Votre histoire</H1>
       <Body>Depuis quand êtes-vous ensemble ?</Body>
       <DateField label="Ensemble depuis" value={value} onChange={(t) => { setValue(t); setError(undefined); }} error={error} />
