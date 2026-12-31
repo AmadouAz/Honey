@@ -5,7 +5,7 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function End() {
-  const { love, update } = useAppState();
+  const { love } = useAppState();
   return (
     <Page
       back={false}
@@ -13,7 +13,6 @@ export default function End() {
       footer={
         <Button
           onPress={() => {
-            update({ linked: false, dates: [], hellos: [] });
             router.dismissAll();
             router.replace('/');
           }}>

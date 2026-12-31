@@ -1,4 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
+import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Text, View } from 'react-native';
@@ -6,13 +7,21 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, TextLink } from '@/components/honey-ui';
 import { Body, H1, Illus, Page } from '@/components/page';
+import { supabase } from '@/supabase';
 import { useAppState } from '@/state';
-
-const CODE = '7K2 QF9';
 
 export default function Invite() {
   const { love, firstName } = useAppState();
   const [copied, setCopied] = useState(false);
+  const { data: code } = useQuery({
+    queryKey: ['invite-code'],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_invite_code');
+      if (error) throw error;
+      return data as string;
+    },
+  });
+  const CODE = code ? `${code.slice(0, 5)} ${code.slice(5)}` : '…';
   return (
     <Page
       back={false}
@@ -20,6 +29,7 @@ export default function Invite() {
         <>
           <Button
             icon="whatsapp"
+            inactive={!code}
             onPress={async () => {
               const text = `${firstName} t’invite sur Honey ! Code : ${CODE}`;
               await Linking.openURL(`whatsapp://send?text=${encodeURIComponent(text)}`).catch(() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(text)}`));
@@ -39,6 +49,7 @@ export default function Invite() {
         </View>
         <Button
           variant="secondary"
+          inactive={!code}
           onPress={async () => {
             await Clipboard.setStringAsync(CODE.replace(' ', ''));
             setCopied(true);

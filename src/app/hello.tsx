@@ -12,8 +12,7 @@ export default function Hello() {
   const [active, setActive] = useState(false);
   const strokes = useRef<Stroke[]>([]);
   const send = () => {
-    const now = new Date();
-    addHello({ id: String(now.getTime()), direction: 'sent', dayName: 'Aujourd’hui', hour: now.toTimeString().slice(0, 5), when: 'À l’instant', strokes: strokes.current });
+    void addHello(strokes.current);
     router.replace({ pathname: '/hello-send', params: { strokes: JSON.stringify(strokes.current) } });
   };
   return (
