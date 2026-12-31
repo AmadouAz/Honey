@@ -17,14 +17,14 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const { theme, rt } = useUnistyles();
-  const [polices] = useFonts({
+  const [fontsLoaded] = useFonts({
     Fredoka_600SemiBold,
     AtkinsonHyperlegibleNext_400Regular,
     AtkinsonHyperlegibleNext_700Bold,
   });
 
   useEffect(() => {
-    // Raccourci du menu développeur (secouer le téléphone) vers l'écran de tous les composants.
+    // Developer menu shortcut (shake the phone) to the all-components screen.
     registerDevMenuItems([
       { name: 'Design system', callback: () => router.push('/design-system') },
       { name: 'Aperçu : notification coucou', callback: () => router.push('/preview?type=coucou') },
@@ -34,17 +34,17 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (polices) SplashScreen.hideAsync();
-  }, [polices]);
+    if (fontsLoaded) SplashScreen.hideAsync();
+  }, [fontsLoaded]);
 
-  if (!polices) return null;
+  if (!fontsLoaded) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <ThemeProvider value={rt.colorScheme === 'light' ? DefaultTheme : DarkTheme}>
       <StatusBar style="auto" />
       <StateProvider>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.ecran } }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.screen } }} />
       </StateProvider>
     </ThemeProvider>
     </GestureHandlerRootView>

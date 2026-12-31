@@ -6,19 +6,19 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function FirstName() {
-  const { prenom, maj } = useAppState();
-  const [valeur, setValeur] = useState(prenom);
-  const [erreur, setErreur] = useState<string>();
-  const continuer = () => {
-    if (!valeur.trim()) return setErreur('Entre ton prénom pour continuer');
-    maj({ prenom: valeur.trim() });
+  const { firstName, uppercase } = useAppState();
+  const [value, setValue] = useState(firstName);
+  const [error, setError] = useState<string>();
+  const proceed = () => {
+    if (!value.trim()) return setError('Entre ton prénom pour continuer');
+    uppercase({ firstName: value.trim() });
     router.push('/love');
   };
   return (
-    <Page etape={[1, 3]} pied={<Button onPress={continuer}>Continuer</Button>}>
+    <Page step={[1, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
       <H1>📇 Faisons connaissance</H1>
       <Body>Commençons par ton prénom.</Body>
-      <Field label="Ton prénom" placeholder="Ex. Awa" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus returnKeyType="next" onSubmitEditing={continuer} textContentType="givenName" />
+      <Field label="Ton prénom" placeholder="Ex. Awa" value={value} onChangeText={(t) => { setValue(t); setError(undefined); }} error={error} autoFocus returnKeyType="next" onSubmitEditing={proceed} textContentType="givenName" />
     </Page>
   );
 }

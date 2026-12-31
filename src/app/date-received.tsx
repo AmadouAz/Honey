@@ -4,39 +4,39 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, TextLink, Tag } from '@/components/honey-ui';
 import { Page } from '@/components/page';
-import { dateLongue, joursJusqua, useAppState } from '@/state';
+import { longDate, daysUntil, useAppState } from '@/state';
 
-/** Ouverture depuis la notification « Awa a ajouté une date ». */
+/** Opened from the "Awa added a date" notification. */
 export default function DateReceived() {
-  const { dates, amour } = useAppState();
+  const { dates, love } = useAppState();
   const d = dates[dates.length - 1];
   if (!d) return null;
-  const j = joursJusqua(d.date);
+  const j = daysUntil(d.date);
   return (
     <Page
-      titre="Nouvelle date"
-      pied={
+      title="Nouvelle date"
+      footer={
         <>
-          <Button onPress={() => router.back()}>{`💛 Envoyer un cœur à ${amour}`}</Button>
+          <Button onPress={() => router.back()}>{`💛 Envoyer un cœur à ${love}`}</Button>
           <TextLink onPress={() => router.dismissTo('/us')}>Voir dans Nous</TextLink>
         </>
       }>
-      <View style={styles.carte}>
+      <View style={styles.card}>
         <Text style={{ fontSize: 56 }}>{d.emoji}</Text>
-        <Text style={styles.titre}>{d.nom}</Text>
-        <Text style={styles.date}>{dateLongue(d.date)}</Text>
-        <Text style={styles.petit}>{`${d.emoji} Anniversaire${d.chaqueAnnee ? ' · Chaque année' : ''}`}</Text>
+        <Text style={styles.title}>{d.name}</Text>
+        <Text style={styles.date}>{longDate(d.date)}</Text>
+        <Text style={styles.compact}>{`${d.emoji} Anniversaire${d.everyYear ? ' · Chaque année' : ''}`}</Text>
         <Tag>{j >= 0 ? `Dans ${j} jours` : `Il y a ${-j} jours`}</Tag>
       </View>
-      {d.rappel && <Text style={styles.rappel}>🔔 Rappel 1 semaine avant{d.chaqueAnnee ? ', chaque année' : ''}</Text>}
+      {d.reminder && <Text style={styles.reminder}>🔔 Rappel 1 semaine avant{d.everyYear ? ', chaque année' : ''}</Text>}
     </Page>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  carte: { alignItems: 'center', gap: 6, padding: 20, borderRadius: 28, borderWidth: 1.5, borderColor: theme.colors.bordCarte, backgroundColor: theme.colors.carte },
-  titre: { fontFamily: theme.fonts.titre, fontSize: 28, color: theme.colors.texte },
-  date: { fontFamily: theme.fonts.texteGras, fontSize: 16, color: theme.colors.lien },
-  petit: { fontFamily: theme.fonts.texte, fontSize: 14, color: theme.colors.texteDoux },
-  rappel: { fontFamily: theme.fonts.texte, fontSize: 14, textAlign: 'center', color: theme.colors.texteDoux },
+  card: { alignItems: 'center', gap: 6, padding: 20, borderRadius: 28, borderWidth: 1.5, borderColor: theme.colors.cardBorder, backgroundColor: theme.colors.card },
+  title: { fontFamily: theme.fonts.title, fontSize: 28, color: theme.colors.text },
+  date: { fontFamily: theme.fonts.boldText, fontSize: 16, color: theme.colors.linkColor },
+  compact: { fontFamily: theme.fonts.text, fontSize: 14, color: theme.colors.softText },
+  reminder: { fontFamily: theme.fonts.text, fontSize: 14, textAlign: 'center', color: theme.colors.softText },
 }));

@@ -5,22 +5,22 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function HelloSent() {
-  const { amour } = useAppState();
+  const { love } = useAppState();
   return (
     <Page
-      retour={false}
-      centre
-      pied={
+      back={false}
+      center
+      footer={
         <>
-          <Button variante="secondaire" onPress={() => router.dismissTo('/home')}>
+          <Button variant="secondary" onPress={() => router.dismissTo('/home')}>
             Retour à l’accueil
           </Button>
           <TextLink onPress={() => router.replace('/hello')}>En envoyer un autre</TextLink>
         </>
       }>
-      <Illus nom="avion" taille={190} />
-      <H1 centre>C’est parti !</H1>
-      <Body centre>Ton petit signe est en route. {amour} va sentir une douce vibration.</Body>
+      <Illus name="plane" size={190} />
+      <H1 center>C’est parti !</H1>
+      <Body center>Ton petit signe est en route. {love} va sentir une douce vibration.</Body>
     </Page>
   );
 }

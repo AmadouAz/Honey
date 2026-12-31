@@ -6,38 +6,38 @@ import { Icon } from '@/components/icon';
 import { NotificationCard } from '@/components/honey-ui';
 import { useAppState } from '@/state';
 
-/** Écran verrouillé : aperçu des notifications « coucou » (type=coucou) et « date » (type=date). */
+/** Lock screen: preview of the "hello" (type=coucou) and "date" (type=date) notifications. */
 export default function Preview() {
   const { type } = useLocalSearchParams<{ type?: 'coucou' | 'date' }>();
-  const { prenom, dates } = useAppState();
+  const { firstName, dates } = useAppState();
   const { theme } = useUnistyles();
-  const maintenant = new Date();
-  const jour = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const now = new Date();
+  const dayName = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   const d = dates[dates.length - 1];
   return (
     <View style={styles.page}>
-      <Text style={styles.jour}>{jour.charAt(0).toUpperCase() + jour.slice(1)}</Text>
-      <Text style={styles.heure}>{maintenant.toTimeString().slice(0, 5)}</Text>
-      <View style={styles.notif}>
+      <Text style={styles.dayName}>{dayName.charAt(0).toUpperCase() + dayName.slice(1)}</Text>
+      <Text style={styles.hour}>{now.toTimeString().slice(0, 5)}</Text>
+      <View style={styles.notification}>
         {type === 'date' && d ? (
-          <NotificationCard titre={`${prenom} a ajouté une date`} texte={`${d.emoji} ${d.nom}`} droite={<Text style={{ fontSize: 30 }}>{d.emoji}</Text>} onPress={() => router.replace('/date-received')} />
+          <NotificationCard title={`${firstName} a ajouté une date`} text={`${d.emoji} ${d.name}`} rightSide={<Text style={{ fontSize: 30 }}>{d.emoji}</Text>} onPress={() => router.replace('/date-received')} />
         ) : (
           <NotificationCard onPress={() => router.replace('/hello-received?notif=1')} />
         )}
       </View>
       <View style={styles.vibration}>
-        <Icon nom="notif" taille={18} couleur={theme.colors.lien} />
-        <Text style={styles.petit}>Vibration douce sur son téléphone</Text>
+        <Icon name="notification" size={18} color={theme.colors.linkColor} />
+        <Text style={styles.compact}>Vibration douce sur son téléphone</Text>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  page: { flex: 1, backgroundColor: theme.colors.ecran, paddingTop: rt.insets.top + 40, paddingHorizontal: 20, gap: 8, alignItems: 'stretch' },
-  jour: { fontFamily: theme.fonts.texte, fontSize: 17, textAlign: 'center', color: theme.colors.texteDoux },
-  heure: { fontFamily: theme.fonts.titre, fontSize: 84, lineHeight: 92, textAlign: 'center', color: theme.colors.texte },
-  notif: { marginTop: 40 },
+  page: { flex: 1, backgroundColor: theme.colors.screen, paddingTop: rt.insets.top + 40, paddingHorizontal: 20, gap: 8, alignItems: 'stretch' },
+  dayName: { fontFamily: theme.fonts.text, fontSize: 17, textAlign: 'center', color: theme.colors.softText },
+  hour: { fontFamily: theme.fonts.title, fontSize: 84, lineHeight: 92, textAlign: 'center', color: theme.colors.text },
+  notification: { marginTop: 40 },
   vibration: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 16 },
-  petit: { fontFamily: theme.fonts.texte, fontSize: 14, color: theme.colors.lien },
+  compact: { fontFamily: theme.fonts.text, fontSize: 14, color: theme.colors.linkColor },
 }));

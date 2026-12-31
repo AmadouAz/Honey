@@ -6,26 +6,26 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Photo() {
-  const { amour } = useAppState();
-  const choix = usePhotoPicker();
-  const suite = (ok: boolean) => ok && router.push('/invite');
+  const { love } = useAppState();
+  const choice = usePhotoPicker();
+  const nextStep = (ok: boolean) => ok && router.push('/invite');
   return (
     <Page
-      centre
-      pied={
+      center
+      footer={
         <>
-          <Button icone="camera" onPress={async () => suite(await choix.prendre())}>
+          <Button icon="camera" onPress={async () => nextStep(await choice.take())}>
             Prendre une photo
           </Button>
-          <Button variante="secondaire" icone="galerie" onPress={async () => suite(await choix.galerie())}>
+          <Button variant="secondary" icon="gallery" onPress={async () => nextStep(await choice.gallery())}>
             Choisir dans la galerie
           </Button>
           <TextLink onPress={() => router.push('/invite')}>Plus tard</TextLink>
         </>
       }>
       <AvatarPhoto />
-      <H1 centre>Ajoute ta photo</H1>
-      <Body centre>{amour} la verra sur votre accueil. Tu peux la changer plus tard.</Body>
+      <H1 center>Ajoute ta photo</H1>
+      <Body center>{love} la verra sur votre accueil. Tu peux la changer plus tard.</Body>
     </Page>
   );
 }

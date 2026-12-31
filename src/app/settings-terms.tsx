@@ -12,12 +12,12 @@ const ARTICLES: [string, string][] = [
 
 export default function Terms() {
   return (
-    <Page titre="Conditions d’utilisation">
-      <Body petit>Dernière mise à jour : 1 décembre 2026</Body>
-      {ARTICLES.map(([titre, texte]) => (
-        <View key={titre} style={styles.carte}>
-          <Text style={styles.titre}>{titre}</Text>
-          <Text style={styles.texte}>{texte}</Text>
+    <Page title="Conditions d’utilisation">
+      <Body compact>Dernière mise à jour : 1 décembre 2026</Body>
+      {ARTICLES.map(([title, text]) => (
+        <View key={title} style={styles.card}>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.text}>{text}</Text>
         </View>
       ))}
     </Page>
@@ -25,7 +25,7 @@ export default function Terms() {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  carte: { gap: 6, padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.bordCarte, backgroundColor: theme.colors.carte },
-  titre: { fontFamily: theme.fonts.texteGras, fontSize: 16, color: theme.colors.texte },
-  texte: { fontFamily: theme.fonts.texte, fontSize: 15, lineHeight: 21, color: theme.colors.texteDoux },
+  card: { gap: 6, padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.cardBorder, backgroundColor: theme.colors.card },
+  title: { fontFamily: theme.fonts.boldText, fontSize: 16, color: theme.colors.text },
+  text: { fontFamily: theme.fonts.text, fontSize: 15, lineHeight: 21, color: theme.colors.softText },
 }));

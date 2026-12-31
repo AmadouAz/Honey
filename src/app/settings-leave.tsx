@@ -6,22 +6,22 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Leave() {
-  const { amour } = useAppState();
+  const { love } = useAppState();
   const { theme } = useUnistyles();
   return (
     <Page
-      centre
-      pied={
+      center
+      footer={
         <>
           <Button onPress={() => router.back()}>💛 Rester ensemble</Button>
-          <Button variante="secondaire" couleur={theme.colors.rose} onPress={() => router.replace('/settings-end')}>
+          <Button variant="secondary" color={theme.colors.rose} onPress={() => router.replace('/settings-end')}>
             Oui, quitter la relation
           </Button>
         </>
       }>
-      <Illus nom="coeurBrise" taille={140} />
-      <H1 centre>Tu es sûr(e) ?</H1>
-      <Body centre>Quitter la relation supprimera vos souvenirs, vos dates et vos réponses, pour vous deux. {amour} sera prévenu.</Body>
+      <Illus name="brokenHeart" size={140} />
+      <H1 center>Tu es sûr(e) ?</H1>
+      <Body center>Quitter la relation supprimera vos souvenirs, vos dates et vos réponses, pour vous deux. {love} sera prévenu.</Body>
     </Page>
   );
 }

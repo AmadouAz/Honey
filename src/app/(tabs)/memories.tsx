@@ -7,29 +7,29 @@ import { Button, Memory } from '@/components/honey-ui';
 import { Illus } from '@/components/page';
 import { useAppState } from '@/state';
 
-export default function Souvenirs() {
-  const { coucous, amour } = useAppState();
-  const jours = [...new Set(coucous.map((c) => c.jour))];
+export default function Memories() {
+  const { hellos, love } = useAppState();
+  const days = [...new Set(hellos.map((c) => c.dayName))];
   return (
-    <SafeAreaView edges={['top']} style={styles.ecran}>
-      <ScrollView contentContainerStyle={styles.contenu}>
-        <Text style={styles.titre}>Souvenirs</Text>
-        <Text style={styles.sous}>{coucous.length ? 'Tous vos petits signes, du plus récent au plus ancien.' : 'Vos petits signes apparaîtront ici.'}</Text>
-        {coucous.length === 0 ? (
-          <View style={styles.vide}>
-            <Illus nom="enveloppe" taille={120} />
-            <Text style={styles.videTitre}>Aucun coucou pour l’instant</Text>
-            <Text style={styles.sous}>Envoie un petit dessin à {amour}, il restera ici.</Text>
+    <SafeAreaView edges={['top']} style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>Souvenirs</Text>
+        <Text style={styles.under}>{hellos.length ? 'Tous vos petits signes, du plus récent au plus ancien.' : 'Vos petits signes apparaîtront ici.'}</Text>
+        {hellos.length === 0 ? (
+          <View style={styles.empty}>
+            <Illus name="envelope" size={120} />
+            <Text style={styles.emptyTitle}>Aucun coucou pour l’instant</Text>
+            <Text style={styles.under}>Envoie un petit dessin à {love}, il restera ici.</Text>
             <Button onPress={() => router.push('/hello')}>✏️ Envoyer un coucou</Button>
           </View>
         ) : (
-          jours.map((jour) => (
-            <View key={jour} style={{ gap: 10 }}>
-              <Text style={styles.jour}>{jour}</Text>
-              {coucous
-                .filter((c) => c.jour === jour)
+          days.map((dayName) => (
+            <View key={dayName} style={{ gap: 10 }}>
+              <Text style={styles.dayName}>{dayName}</Text>
+              {hellos
+                .filter((c) => c.dayName === dayName)
                 .map((c) => (
-                  <Memory key={c.id} sens={c.sens} titre={c.sens === 'recu' ? `Reçu de ${amour}` : `Envoyé à ${amour}`} detail={`Un dessin · ${c.heure}`} onPress={() => router.push(`/hello-received?id=${c.id}`)} />
+                  <Memory key={c.id} direction={c.direction} title={c.direction === 'received' ? `Reçu de ${love}` : `Envoyé à ${love}`} detail={`Un dessin · ${c.hour}`} onPress={() => router.push(`/hello-received?id=${c.id}`)} />
                 ))}
             </View>
           ))
@@ -40,11 +40,11 @@ export default function Souvenirs() {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  ecran: { flex: 1, backgroundColor: theme.colors.ecran },
-  contenu: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24, gap: 12 },
-  titre: { fontFamily: theme.fonts.titre, fontSize: 30, color: theme.colors.texte },
-  sous: { fontFamily: theme.fonts.texte, fontSize: 15, lineHeight: 20, color: theme.colors.texteDoux },
-  jour: { fontFamily: theme.fonts.texteGras, fontSize: 15, color: theme.colors.texteDoux, marginTop: 6 },
-  vide: { alignItems: 'center', gap: 10, padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.bordCarte, backgroundColor: theme.colors.carte },
-  videTitre: { fontFamily: theme.fonts.titre, fontSize: 20, color: theme.colors.texte },
+  screen: { flex: 1, backgroundColor: theme.colors.screen },
+  content: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24, gap: 12 },
+  title: { fontFamily: theme.fonts.title, fontSize: 30, color: theme.colors.text },
+  under: { fontFamily: theme.fonts.text, fontSize: 15, lineHeight: 20, color: theme.colors.softText },
+  dayName: { fontFamily: theme.fonts.boldText, fontSize: 15, color: theme.colors.softText, marginTop: 6 },
+  empty: { alignItems: 'center', gap: 10, padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.cardBorder, backgroundColor: theme.colors.card },
+  emptyTitle: { fontFamily: theme.fonts.title, fontSize: 20, color: theme.colors.text },
 }));

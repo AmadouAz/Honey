@@ -5,24 +5,24 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function End() {
-  const { amour, maj } = useAppState();
+  const { love, uppercase } = useAppState();
   return (
     <Page
-      retour={false}
-      centre
-      pied={
+      back={false}
+      center
+      footer={
         <Button
           onPress={() => {
-            maj({ lie: false, dates: [], coucous: [] });
+            uppercase({ linked: false, dates: [], hellos: [] });
             router.dismissAll();
             router.replace('/');
           }}>
           Revenir au début
         </Button>
       }>
-      <Illus nom="coeurBrise" taille={140} />
-      <H1 centre>C’est fini pour vous deux</H1>
-      <Body centre>Votre espace a été supprimé et {amour} en a été informé. Tu pourras inviter quelqu’un d’autre quand tu seras prêt(e).</Body>
+      <Illus name="brokenHeart" size={140} />
+      <H1 center>C’est fini pour vous deux</H1>
+      <Body center>Votre espace a été supprimé et {love} en a été informé. Tu pourras inviter quelqu’un d’autre quand tu seras prêt(e).</Body>
     </Page>
   );
 }

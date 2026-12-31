@@ -2,38 +2,38 @@ import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DateField, Toggle, Tag } from '@/components/honey-ui';
-import { isoDepuisFr, joursJusqua } from '@/state';
+import { isoFromFr, daysUntil } from '@/state';
 
 type Props = {
-  valeur: string;
-  onValeur: (v: string) => void;
-  chaqueAnnee: boolean;
-  onChaqueAnnee: (v: boolean) => void;
-  rappel: boolean;
-  onRappel: (v: boolean) => void;
-  erreur?: string;
+  value: string;
+  onValue: (v: string) => void;
+  everyYear: boolean;
+  onEveryYear: (v: boolean) => void;
+  reminder: boolean;
+  onReminder: (v: boolean) => void;
+  error?: string;
 };
 
-/** Champ date + indication « il y a / à venir » + les deux interrupteurs. */
-export function WhenFields({ valeur, onValeur, chaqueAnnee, onChaqueAnnee, rappel, onRappel, erreur }: Props) {
-  const iso = isoDepuisFr(valeur);
-  const j = iso ? joursJusqua(iso) : undefined;
+/** Date field + "ago / upcoming" hint + the two toggles. */
+export function WhenFields({ value, onValue, everyYear, onEveryYear, reminder, onReminder, error }: Props) {
+  const iso = isoFromFr(value);
+  const j = iso ? daysUntil(iso) : undefined;
   return (
     <View style={{ gap: 12 }}>
-      <DateField label="Date" valeur={valeur} onChange={onValeur} erreur={erreur} />
+      <DateField label="Date" value={value} onChange={onValue} error={error} />
       {j !== undefined && (
-        <View style={styles.ligne}>
+        <View style={styles.row}>
           {j > 0 && <Tag>À venir</Tag>}
-          <Text style={styles.petit}>{j > 0 ? `Dans ${j} jours` : j === 0 ? 'Aujourd’hui' : `Il y a ${-j} jours`}</Text>
+          <Text style={styles.compact}>{j > 0 ? `Dans ${j} jours` : j === 0 ? 'Aujourd’hui' : `Il y a ${-j} jours`}</Text>
         </View>
       )}
-      <Toggle label="Chaque année" valeur={chaqueAnnee} onChange={onChaqueAnnee} />
-      <Toggle label="Me le rappeler 1 semaine avant" valeur={rappel} onChange={onRappel} />
+      <Toggle label="Chaque année" value={everyYear} onChange={onEveryYear} />
+      <Toggle label="Me le rappeler 1 semaine avant" value={reminder} onChange={onReminder} />
     </View>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  ligne: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  petit: { fontFamily: theme.fonts.texte, fontSize: 14, color: theme.colors.texteDoux },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  compact: { fontFamily: theme.fonts.text, fontSize: 14, color: theme.colors.softText },
 }));

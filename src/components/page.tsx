@@ -7,108 +7,108 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { Icon } from '@/components/icon';
 import { Progress, Back } from '@/components/honey-ui';
 
-const ILLUS = {
-  enveloppe: require('../../assets/images/illus/enveloppe.png'),
-  appareil: require('../../assets/images/illus/appareil.png'),
-  avion: require('../../assets/images/illus/avion.png'),
-  coeurs: require('../../assets/images/illus/coeurs.png'),
-  potEtourdi: require('../../assets/images/illus/pot-etourdi.png'),
-  potJoie: require('../../assets/images/illus/pot-joie.png'),
-  coeurBrise: require('../../assets/images/illus/coeur-brise.png'),
+const ILLUSTRATIONS = {
+  envelope: require('../../assets/images/illus/enveloppe.png'),
+  device: require('../../assets/images/illus/appareil.png'),
+  plane: require('../../assets/images/illus/avion.png'),
+  hearts: require('../../assets/images/illus/coeurs.png'),
+  dizzyPot: require('../../assets/images/illus/pot-etourdi.png'),
+  joyfulPot: require('../../assets/images/illus/pot-joie.png'),
+  brokenHeart: require('../../assets/images/illus/coeur-brise.png'),
 };
 
-export function Illus({ nom, taille = 150 }: { nom: keyof typeof ILLUS; taille?: number }) {
-  return <Image source={ILLUS[nom]} contentFit="contain" style={{ width: taille, height: taille }} accessibilityIgnoresInvertColors />;
+export function Illus({ name, size = 150 }: { name: keyof typeof ILLUSTRATIONS; size?: number }) {
+  return <Image source={ILLUSTRATIONS[name]} contentFit="contain" style={{ width: size, height: size }} accessibilityIgnoresInvertColors />;
 }
 
 type PageProps = {
   children?: ReactNode;
-  /** Titre dans l'entête avec bouton retour rond (Réglages, Nous…) */
-  titre?: string;
-  sousTitre?: string;
-  /** TabBar de progression des parcours */
-  etape?: [number, number];
-  /** Bouton retour simple (par défaut) */
-  retour?: boolean;
-  /** Centre le contenu verticalement et horizontalement */
-  centre?: boolean;
-  /** Action principale, collée en bas de l'écran */
-  pied?: ReactNode;
-  /** Pas de padding horizontal (listes pleine largeur) */
-  sansMarge?: boolean;
-  /** false pendant un geste (dessin) pour bloquer le défilement */
-  defile?: boolean;
+  /** Title in the header with a round back button (Settings, Us…) */
+  title?: string;
+  subtitle?: string;
+  /** Progress bar for multi-step flows */
+  step?: [number, number];
+  /** Simple back button (default) */
+  back?: boolean;
+  /** Centers the content vertically and horizontally */
+  center?: boolean;
+  /** Primary action, pinned to the bottom of the screen */
+  footer?: ReactNode;
+  /** No horizontal padding (full-width lists) */
+  noMargin?: boolean;
+  /** false during a gesture (drawing) to block scrolling */
+  scrollable?: boolean;
 };
 
-export function Page({ children, titre, sousTitre, etape, retour = true, centre, pied, sansMarge, defile = true }: PageProps) {
+export function Page({ children, title, subtitle, step, back = true, center, footer, noMargin, scrollable = true }: PageProps) {
   const { theme } = useUnistyles();
   return (
     <View style={styles.page}>
-      {titre ? (
-        <View style={styles.entete}>
-          {retour && (
-            <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.rond}>
-              <Icon nom="retour" taille={20} couleur={theme.colors.texte} />
+      {title ? (
+        <View style={styles.header}>
+          {back && (
+            <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.round}>
+              <Icon name="back" size={20} color={theme.colors.text} />
             </Pressable>
           )}
           <View style={{ flex: 1 }}>
-            <Text style={styles.titreEntete}>{titre}</Text>
-            {sousTitre && <Text style={styles.sousTitre}>{sousTitre}</Text>}
+            <Text style={styles.headerTitle}>{title}</Text>
+            {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
           </View>
         </View>
       ) : (
-        <View style={styles.enteteSimple}>{retour && <Back onPress={() => router.back()} />}</View>
+        <View style={styles.simpleHeader}>{back && <Back onPress={() => router.back()} />}</View>
       )}
-      {etape && (
-        <View style={styles.progression}>
-          <Progress etape={etape[0]} total={etape[1]} />
+      {step && (
+        <View style={styles.progress}>
+          <Progress step={step[0]} total={step[1]} />
         </View>
       )}
       <ScrollView
-        scrollEnabled={defile}
+        scrollEnabled={scrollable}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
-        contentContainerStyle={[styles.contenu, !sansMarge && styles.marge, centre && styles.centre]}>
+        contentContainerStyle={[styles.content, !noMargin && styles.margin, center && styles.center]}>
         {children}
-        {pied && <View style={styles.pied}>{pied}</View>}
+        {footer && <View style={styles.footer}>{footer}</View>}
       </ScrollView>
     </View>
   );
 }
 
-export const textes = StyleSheet.create((theme) => ({
-  h1: { fontFamily: theme.fonts.titre, fontSize: 28, lineHeight: 32, color: theme.colors.texte },
-  h1Centre: { textAlign: 'center' },
-  corps: { fontFamily: theme.fonts.texte, fontSize: 17, lineHeight: 25, color: theme.colors.texteDoux },
-  petit: { fontFamily: theme.fonts.texte, fontSize: 14, lineHeight: 20, color: theme.colors.texteDoux },
+export const texts = StyleSheet.create((theme) => ({
+  h1: { fontFamily: theme.fonts.title, fontSize: 28, lineHeight: 32, color: theme.colors.text },
+  h1Centered: { textAlign: 'center' },
+  body: { fontFamily: theme.fonts.text, fontSize: 17, lineHeight: 25, color: theme.colors.softText },
+  compact: { fontFamily: theme.fonts.text, fontSize: 14, lineHeight: 20, color: theme.colors.softText },
 }));
 
-export function H1({ children, centre }: { children: ReactNode; centre?: boolean }) {
-  return <Text accessibilityRole="header" style={[textes.h1, centre && textes.h1Centre]}>{children}</Text>;
+export function H1({ children, center }: { children: ReactNode; center?: boolean }) {
+  return <Text accessibilityRole="header" style={[texts.h1, center && texts.h1Centered]}>{children}</Text>;
 }
-export function Body({ children, centre, petit }: { children: ReactNode; centre?: boolean; petit?: boolean }) {
-  return <Text style={[petit ? textes.petit : textes.corps, centre && textes.h1Centre]}>{children}</Text>;
+export function Body({ children, center, compact }: { children: ReactNode; center?: boolean; compact?: boolean }) {
+  return <Text style={[compact ? texts.compact : texts.body, center && texts.h1Centered]}>{children}</Text>;
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  page: { flex: 1, backgroundColor: theme.colors.ecran, paddingTop: rt.insets.top },
-  enteteSimple: { minHeight: 56, paddingHorizontal: 12, justifyContent: 'center' },
-  entete: { minHeight: 64, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rond: {
+  page: { flex: 1, backgroundColor: theme.colors.screen, paddingTop: rt.insets.top },
+  simpleHeader: { minHeight: 56, paddingHorizontal: 12, justifyContent: 'center' },
+  header: { minHeight: 64, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  round: {
     width: 40,
     height: 40,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: theme.colors.bordCarte,
-    backgroundColor: theme.colors.carte,
+    borderColor: theme.colors.cardBorder,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titreEntete: { fontFamily: theme.fonts.titre, fontSize: 24, color: theme.colors.texte },
-  sousTitre: { fontFamily: theme.fonts.texte, fontSize: 14, color: theme.colors.texteDoux },
-  progression: { paddingHorizontal: 24 },
-  contenu: { flexGrow: 1, paddingTop: 20, paddingBottom: rt.insets.bottom + 28, gap: 12 },
-  marge: { paddingHorizontal: 24 },
-  centre: { alignItems: 'center' },
-  pied: { marginTop: 'auto', paddingTop: 24, gap: 8, alignSelf: 'stretch' },
+  headerTitle: { fontFamily: theme.fonts.title, fontSize: 24, color: theme.colors.text },
+  subtitle: { fontFamily: theme.fonts.text, fontSize: 14, color: theme.colors.softText },
+  progress: { paddingHorizontal: 24 },
+  content: { flexGrow: 1, paddingTop: 20, paddingBottom: rt.insets.bottom + 28, gap: 12 },
+  margin: { paddingHorizontal: 24 },
+  center: { alignItems: 'center' },
+  footer: { marginTop: 'auto', paddingTop: 24, gap: 8, alignSelf: 'stretch' },
 }));

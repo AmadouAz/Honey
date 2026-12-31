@@ -5,35 +5,35 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, Drawing } from '@/components/honey-ui';
 import { Body, H1, Page } from '@/components/page';
-import { useAppState, type Trait } from '@/state';
+import { useAppState, type Stroke } from '@/state';
 
 export default function Hello() {
-  const { amour, ajouterCoucou } = useAppState();
-  const [actif, setActif] = useState(false);
-  const traits = useRef<Trait[]>([]);
-  const envoyer = () => {
-    const maintenant = new Date();
-    ajouterCoucou({ id: String(maintenant.getTime()), sens: 'envoye', jour: 'Aujourd’hui', heure: maintenant.toTimeString().slice(0, 5), quand: 'À l’instant', traits: traits.current });
-    router.replace({ pathname: '/hello-send', params: { traits: JSON.stringify(traits.current) } });
+  const { love, addHello } = useAppState();
+  const [active, setActive] = useState(false);
+  const strokes = useRef<Stroke[]>([]);
+  const send = () => {
+    const now = new Date();
+    addHello({ id: String(now.getTime()), direction: 'sent', dayName: 'Aujourd’hui', hour: now.toTimeString().slice(0, 5), when: 'À l’instant', strokes: strokes.current });
+    router.replace({ pathname: '/hello-send', params: { strokes: JSON.stringify(strokes.current) } });
   };
   return (
     <Page
-      defile={!actif}
-      pied={
+      scrollable={!active}
+      footer={
         <>
-          <Button icone="coeur" onPress={envoyer}>
-            {`Envoyer à ${amour}`}
+          <Button icon="heart" onPress={send}>
+            {`Envoyer à ${love}`}
           </Button>
-          <Text style={styles.petit}>{amour} recevra une notification et une petite vibration.</Text>
+          <Text style={styles.compact}>{love} recevra une notification et une petite vibration.</Text>
         </>
       }>
-      <H1>Un petit signe pour {amour}</H1>
+      <H1>Un petit signe pour {love}</H1>
       <Body>Dessine un petit mot doux. Son téléphone vibrera doucement.</Body>
-      <Drawing onActif={setActif} onTraits={(t) => (traits.current = t)} />
+      <Drawing onActive={setActive} onStrokes={(t) => (strokes.current = t)} />
     </Page>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  petit: { fontFamily: theme.fonts.texte, fontSize: 14, lineHeight: 20, color: theme.colors.texteDoux },
+  compact: { fontFamily: theme.fonts.text, fontSize: 14, lineHeight: 20, color: theme.colors.softText },
 }));

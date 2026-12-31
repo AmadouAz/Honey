@@ -11,18 +11,18 @@ import { useAppState } from '@/state';
 const CODE = '7K2 QF9';
 
 export default function Invite() {
-  const { amour, prenom } = useAppState();
-  const [copie, setCopie] = useState(false);
+  const { love, firstName } = useAppState();
+  const [copied, setCopied] = useState(false);
   return (
     <Page
-      retour={false}
-      pied={
+      back={false}
+      footer={
         <>
           <Button
-            icone="whatsapp"
+            icon="whatsapp"
             onPress={async () => {
-              const texte = `${prenom} t’invite sur Honey ! Code : ${CODE}`;
-              await Linking.openURL(`whatsapp://send?text=${encodeURIComponent(texte)}`).catch(() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(texte)}`));
+              const text = `${firstName} t’invite sur Honey ! Code : ${CODE}`;
+              await Linking.openURL(`whatsapp://send?text=${encodeURIComponent(text)}`).catch(() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(text)}`));
               router.push('/invitation-sent');
             }}>
             Envoyer par WhatsApp
@@ -30,31 +30,31 @@ export default function Invite() {
           <TextLink onPress={() => router.replace('/home')}>Plus tard</TextLink>
         </>
       }>
-      <H1>Invite {amour}</H1>
+      <H1>Invite {love}</H1>
       <Body>Honey se vit à deux. Ton lien ouvre l’app directement sur ton invitation.</Body>
       <View style={styles.code}>
         <View>
-          <Text style={styles.legende}>Ou donne ce code</Text>
-          <Text style={styles.valeur}>{CODE}</Text>
+          <Text style={styles.caption}>Ou donne ce code</Text>
+          <Text style={styles.value}>{CODE}</Text>
         </View>
         <Button
-          variante="secondaire"
+          variant="secondary"
           onPress={async () => {
             await Clipboard.setStringAsync(CODE.replace(' ', ''));
-            setCopie(true);
+            setCopied(true);
           }}>
-          {copie ? 'Copié' : 'Copier'}
+          {copied ? 'Copié' : 'Copier'}
         </Button>
       </View>
       <View style={{ alignItems: 'center' }}>
-        <Illus nom="avion" taille={220} />
+        <Illus name="plane" size={220} />
       </View>
     </Page>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  code: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.bordCarte, backgroundColor: theme.colors.carte },
-  legende: { fontFamily: theme.fonts.texte, fontSize: 14, color: theme.colors.texteDoux },
-  valeur: { fontFamily: theme.fonts.titre, fontSize: 24, letterSpacing: 1, color: theme.colors.texte },
+  code: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderRadius: 22, borderWidth: 1.5, borderColor: theme.colors.cardBorder, backgroundColor: theme.colors.card },
+  caption: { fontFamily: theme.fonts.text, fontSize: 14, color: theme.colors.softText },
+  value: { fontFamily: theme.fonts.title, fontSize: 24, letterSpacing: 1, color: theme.colors.text },
 }));

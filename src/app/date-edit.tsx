@@ -6,60 +6,60 @@ import { StyleSheet } from 'react-native-unistyles';
 import { Button, Field, Badge } from '@/components/honey-ui';
 import { WhenFields } from '@/components/date-form';
 import { Page } from '@/components/page';
-import { dateFr, isoDepuisFr, TYPES_DATE, useAppState } from '@/state';
+import { dateFr, isoFromFr, DATE_TYPES, useAppState } from '@/state';
 
 export default function DateEdit() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { dates, ajouterDate, retirerDate } = useAppState();
+  const { dates, addDate, removeDate } = useAppState();
   const d = dates.find((x) => x.id === id);
   const [type, setType] = useState(d?.type ?? 'anniversaire');
-  const [nom, setNom] = useState(d?.nom ?? '');
-  const [valeur, setValeur] = useState(d ? dateFr(d.date) : '');
-  const [chaqueAnnee, setChaqueAnnee] = useState(d?.chaqueAnnee ?? true);
-  const [rappel, setRappel] = useState(d?.rappel ?? true);
-  const [erreur, setErreur] = useState<string>();
+  const [name, setName] = useState(d?.name ?? '');
+  const [value, setValue] = useState(d ? dateFr(d.date) : '');
+  const [everyYear, setEveryYear] = useState(d?.everyYear ?? true);
+  const [reminder, setReminder] = useState(d?.reminder ?? true);
+  const [error, setError] = useState<string>();
   if (!d) return null;
-  const enregistrer = () => {
-    const iso = isoDepuisFr(valeur);
-    if (!iso) return setErreur('Entre une date au format jj/mm/aaaa');
-    const t = TYPES_DATE.find((x) => x.id === type)!;
-    ajouterDate({ ...d, type, emoji: t.emoji, nom: nom.trim() || t.nom, date: iso, chaqueAnnee, rappel });
+  const save = () => {
+    const iso = isoFromFr(value);
+    if (!iso) return setError('Entre une date au format jj/mm/aaaa');
+    const t = DATE_TYPES.find((x) => x.id === type)!;
+    addDate({ ...d, type, emoji: t.emoji, name: name.trim() || t.name, date: iso, everyYear, reminder });
     router.back();
   };
   return (
     <Page
-      titre="Modifier la date"
-      pied={
+      title="Modifier la date"
+      footer={
         <>
-          <Button onPress={enregistrer}>Enregistrer</Button>
+          <Button onPress={save}>Enregistrer</Button>
           <Pressable
             accessibilityRole="button"
             onPress={() => {
-              retirerDate(d.id);
+              removeDate(d.id);
               router.back();
             }}
-            style={styles.retirer}>
-            <Text style={styles.retirerTexte}>Retirer cette date</Text>
+            style={styles.remove}>
+            <Text style={styles.removeText}>Retirer cette date</Text>
           </Pressable>
         </>
       }>
       <Text style={styles.label}>Type de date</Text>
-      <View style={styles.pastilles}>
-        {TYPES_DATE.map((t) => (
-          <Badge key={t.id} choisi={type === t.id} onPress={() => setType(t.id)}>
-            {`${t.emoji} ${t.nom}`}
+      <View style={styles.badges}>
+        {DATE_TYPES.map((t) => (
+          <Badge key={t.id} chosen={type === t.id} onPress={() => setType(t.id)}>
+            {`${t.emoji} ${t.name}`}
           </Badge>
         ))}
       </View>
-      <Field label="Nom" value={nom} onChangeText={setNom} />
-      <WhenFields valeur={valeur} onValeur={(v) => { setValeur(v); setErreur(undefined); }} chaqueAnnee={chaqueAnnee} onChaqueAnnee={setChaqueAnnee} rappel={rappel} onRappel={setRappel} erreur={erreur} />
+      <Field label="Nom" value={name} onChangeText={setName} />
+      <WhenFields value={value} onValue={(v) => { setValue(v); setError(undefined); }} everyYear={everyYear} onEveryYear={setEveryYear} reminder={reminder} onReminder={setReminder} error={error} />
     </Page>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
-  label: { fontFamily: theme.fonts.texteGras, fontSize: 16, color: theme.colors.texte },
-  pastilles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  retirer: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  retirerTexte: { fontFamily: theme.fonts.texteGras, fontSize: 16, color: theme.colors.rose, textDecorationLine: 'underline' },
+  label: { fontFamily: theme.fonts.boldText, fontSize: 16, color: theme.colors.text },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  remove: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  removeText: { fontFamily: theme.fonts.boldText, fontSize: 16, color: theme.colors.rose, textDecorationLine: 'underline' },
 }));

@@ -11,10 +11,10 @@ type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>
 function TabBar({ state }: TabBarProps) {
   const { theme } = useUnistyles();
   const { bottom } = useSafeAreaInsets();
-  const nom = state.routes[state.index].name;
+  const name = state.routes[state.index].name;
   return (
-    <View style={{ backgroundColor: theme.colors.barre, paddingBottom: bottom }}>
-      <BottomBar actif={(nom === 'pack' ? 'quiz' : nom) as TabName} onChange={(o) => router.navigate(`/${o}`)} onCoeur={() => router.push('/hello')} />
+    <View style={{ backgroundColor: theme.colors.bar, paddingBottom: bottom }}>
+      <BottomBar active={(name === 'pack' ? 'quiz' : name) as TabName} onChange={(o) => router.navigate(`/${o}`)} onHeart={() => router.push('/hello')} />
     </View>
   );
 }

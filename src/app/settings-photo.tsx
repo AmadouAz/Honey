@@ -6,25 +6,25 @@ import { AvatarPhoto, usePhotoPicker } from '@/components/photo';
 import { useAppState } from '@/state';
 
 export default function SettingsPhoto() {
-  const { prenom, amour } = useAppState();
-  const choix = usePhotoPicker();
+  const { firstName, love } = useAppState();
+  const choice = usePhotoPicker();
   return (
     <Page
-      titre="Changer de photo"
-      centre
-      pied={
+      title="Changer de photo"
+      center
+      footer={
         <>
-          <Button variante="secondaire" onPress={() => choix.prendre()}>
+          <Button variant="secondary" onPress={() => choice.take()}>
             📷 Prendre une photo
           </Button>
-          <Button variante="secondaire" onPress={() => choix.galerie()}>
+          <Button variant="secondary" onPress={() => choice.gallery()}>
             🖼️ Choisir dans la galerie
           </Button>
           <Button onPress={() => router.back()}>Enregistrer</Button>
         </>
       }>
-      <AvatarPhoto lettre={prenom[0]} />
-      <Body petit centre>{amour} la verra sur ton profil.</Body>
+      <AvatarPhoto letter={firstName[0]} />
+      <Body compact center>{love} la verra sur ton profil.</Body>
     </Page>
   );
 }

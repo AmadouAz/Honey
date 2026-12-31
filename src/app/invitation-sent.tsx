@@ -5,24 +5,24 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function InvitationSent() {
-  const { amour, maj } = useAppState();
-  const fin = () => {
-    maj({ lie: false });
+  const { love, uppercase } = useAppState();
+  const end = () => {
+    uppercase({ linked: false });
     router.replace('/home');
   };
   return (
     <Page
-      retour={false}
-      centre
-      pied={
+      back={false}
+      center
+      footer={
         <>
-          <Button onPress={fin}>Oui, me prévenir</Button>
-          <TextLink onPress={fin}>Plus tard</TextLink>
+          <Button onPress={end}>Oui, me prévenir</Button>
+          <TextLink onPress={end}>Plus tard</TextLink>
         </>
       }>
-      <Illus nom="enveloppe" taille={220} />
-      <H1 centre>Invitation envoyée !</H1>
-      <Body centre>Active les notifications pour savoir dès que {amour} arrive et répond.</Body>
+      <Illus name="envelope" size={220} />
+      <H1 center>Invitation envoyée !</H1>
+      <Body center>Active les notifications pour savoir dès que {love} arrive et répond.</Body>
     </Page>
   );
 }

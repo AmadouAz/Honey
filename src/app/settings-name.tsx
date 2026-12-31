@@ -6,18 +6,18 @@ import { Body, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function SettingsName() {
-  const { prenom, amour, maj } = useAppState();
-  const [valeur, setValeur] = useState(prenom);
-  const [erreur, setErreur] = useState<string>();
-  const enregistrer = () => {
-    if (!valeur.trim()) return setErreur('Entre ton prénom pour continuer');
-    maj({ prenom: valeur.trim() });
+  const { firstName, love, uppercase } = useAppState();
+  const [value, setValue] = useState(firstName);
+  const [error, setError] = useState<string>();
+  const save = () => {
+    if (!value.trim()) return setError('Entre ton prénom pour continuer');
+    uppercase({ firstName: value.trim() });
     router.back();
   };
   return (
-    <Page titre="Changer de nom" pied={<Button onPress={enregistrer}>Enregistrer</Button>}>
-      <Field label="Ton prénom" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus />
-      <Body petit>{amour} verra ton nouveau prénom tout de suite.</Body>
+    <Page title="Changer de nom" footer={<Button onPress={save}>Enregistrer</Button>}>
+      <Field label="Ton prénom" value={value} onChangeText={(t) => { setValue(t); setError(undefined); }} error={error} autoFocus />
+      <Body compact>{love} verra ton nouveau prénom tout de suite.</Body>
     </Page>
   );
 }

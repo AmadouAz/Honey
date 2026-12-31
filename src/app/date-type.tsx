@@ -4,20 +4,20 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, Badge } from '@/components/honey-ui';
 import { Body, H1, Page } from '@/components/page';
-import { TYPES_DATE, useAppState } from '@/state';
+import { DATE_TYPES, useAppState } from '@/state';
 
 export default function DateType() {
-  const { brouillon, maj } = useAppState();
-  const type = brouillon.type ?? 'anniversaire';
-  const choisir = (t: (typeof TYPES_DATE)[number]) => maj({ brouillon: { ...brouillon, type: t.id, emoji: t.emoji, nom: brouillon.nom ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.nom) } });
+  const { draft, uppercase } = useAppState();
+  const type = draft.type ?? 'anniversaire';
+  const choose = (t: (typeof DATE_TYPES)[number]) => uppercase({ draft: { ...draft, type: t.id, emoji: t.emoji, name: draft.name ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.name) } });
   return (
-    <Page etape={[1, 3]} pied={<Button onPress={() => router.push('/date-name')}>Continuer</Button>}>
+    <Page step={[1, 3]} footer={<Button onPress={() => router.push('/date-name')}>Continuer</Button>}>
       <H1>Quel type de date ?</H1>
       <Body>Choisis ce que vous voulez fêter.</Body>
-      <View style={styles.pastilles}>
-        {TYPES_DATE.map((t) => (
-          <Badge key={t.id} choisi={type === t.id} onPress={() => choisir(t)}>
-            {`${t.emoji} ${t.nom}`}
+      <View style={styles.badges}>
+        {DATE_TYPES.map((t) => (
+          <Badge key={t.id} chosen={type === t.id} onPress={() => choose(t)}>
+            {`${t.emoji} ${t.name}`}
           </Badge>
         ))}
       </View>
@@ -25,4 +25,4 @@ export default function DateType() {
   );
 }
 
-const styles = StyleSheet.create(() => ({ pastilles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 } }));
+const styles = StyleSheet.create(() => ({ badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 } }));
