@@ -15,7 +15,7 @@ export default function FirstName() {
     router.push('/love');
   };
   return (
-    <Page step={[1, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
+    <Page pinFooter step={[1, 3]} footer={<Button onPress={proceed}>Continuer</Button>}>
       <H1>📇 Faisons connaissance</H1>
       <Body>Commençons par ton prénom.</Body>
       <Field label="Ton prénom" placeholder="Ex. Awa" value={value} onChangeText={(t) => { setValue(t); setError(undefined); }} error={error} autoFocus returnKeyType="next" onSubmitEditing={proceed} textContentType="givenName" />
