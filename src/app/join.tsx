@@ -6,7 +6,7 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Join() {
-  const { uppercase } = useAppState();
+  const { update } = useAppState();
   const [value, setValue] = useState('');
   const [error, setError] = useState<string>();
   return (
@@ -17,7 +17,7 @@ export default function Join() {
           <Button
             onPress={() => {
               if (!value.trim()) return setError('Entre ton prénom pour continuer');
-              uppercase({ firstName: value.trim(), love: 'Awa', linked: true });
+              update({ firstName: value.trim(), love: 'Awa', linked: true });
               router.push('/connected');
             }}>
             Rejoindre Awa

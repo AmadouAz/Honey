@@ -6,12 +6,12 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Love() {
-  const { love, uppercase } = useAppState();
+  const { love, update } = useAppState();
   const [value, setValue] = useState(love);
   const [error, setError] = useState<string>();
   const proceed = () => {
     if (!value.trim()) return setError('Entre un prénom pour continuer');
-    uppercase({ love: value.trim() });
+    update({ love: value.trim() });
     router.push('/since');
   };
   return (

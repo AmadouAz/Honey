@@ -10,7 +10,7 @@ import { useAppState } from '@/state';
 const IDEAS = ['☀️ Ses messages du matin', '📞 Sa voix au téléphone', '😄 Ses blagues'];
 
 export default function Question() {
-  const { love, answer, uppercase } = useAppState();
+  const { love, answer, update } = useAppState();
   const { theme } = useUnistyles();
   return (
     <Page
@@ -26,11 +26,11 @@ export default function Question() {
       }>
       <Icon name="heart" size={44} color={theme.colors.rose} />
       <H1>Quel petit geste de {love} te fait toujours sourire ?</H1>
-      <Field label="Ta réponse" placeholder="Écris ta réponse…" value={answer} onChangeText={(t) => uppercase({ answer: t })} multiline style={{ minHeight: 120, textAlignVertical: 'top', paddingTop: 14 }} />
+      <Field label="Ta réponse" placeholder="Écris ta réponse…" value={answer} onChangeText={(t) => update({ answer: t })} multiline style={{ minHeight: 120, textAlignVertical: 'top', paddingTop: 14 }} />
       <Text style={styles.compact}>Besoin d’une idée ?</Text>
       <View style={styles.ideas}>
         {IDEAS.map((i) => (
-          <Badge key={i} onPress={() => uppercase({ answer: i.slice(3) })}>
+          <Badge key={i} onPress={() => update({ answer: i.slice(3) })}>
             {i}
           </Badge>
         ))}

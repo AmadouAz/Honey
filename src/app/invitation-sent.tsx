@@ -5,9 +5,9 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function InvitationSent() {
-  const { love, uppercase } = useAppState();
+  const { love, update } = useAppState();
   const end = () => {
-    uppercase({ linked: false });
+    update({ linked: false });
     router.replace('/home');
   };
   return (
