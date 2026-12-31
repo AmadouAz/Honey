@@ -35,6 +35,12 @@
       ],
       "react-native-edge-to-edge",
       [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.743482096704-0bnnh9fm9ikv2tqalv42cb8g6fe58uo8"
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "photosPermission": "Honey utilise tes photos pour choisir ta photo de profil.",
