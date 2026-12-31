@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "couple-app",
+    "name": "Honey",
     "slug": "couple-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,7 @@
     "scheme": "coupleapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.belou.honey"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,11 +28,20 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#0A5460",
+          "image": "./assets/images/icon.png",
+          "imageWidth": 200
         }
-      ]
+      ],
+      "react-native-edge-to-edge",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Honey utilise tes photos pour choisir ta photo de profil.",
+          "cameraPermission": "Honey utilise la caméra pour prendre ta photo de profil."
+        }
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

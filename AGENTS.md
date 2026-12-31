@@ -81,3 +81,9 @@ If an Expo tool, skill, or doc leaves you guessing, forces a workaround, or give
 Never include secrets or personal data. Show the user the message and get their consent before sending. If they decline, do not ask again this session.
 
 <!-- END EXPO AGENT CLI MANAGED BLOCK -->
+
+## Git commits
+
+- Write every commit message in English, on a single line.
+- Start with a type prefix: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:` or `test:`.
+- Example: `feat: add welcome screen background photo`
