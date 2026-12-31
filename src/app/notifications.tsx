@@ -5,14 +5,18 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { Icon } from '@/components/icon';
 import { Button } from '@/components/honey-ui';
 import { Body, H1, Illus, Page } from '@/components/page';
+import { askForNotifications } from '@/notifications';
 import { useAppState } from '@/state';
 
 export default function Notifications() {
   const { love } = useAppState();
   const { theme } = useUnistyles();
-  const end = () => router.replace('/home');
+  const allow = async () => {
+    await askForNotifications();
+    router.replace('/home');
+  };
   return (
-    <Page back={false} center footer={<Button onPress={end}>Oui, me prévenir</Button>}>
+    <Page back={false} center footer={<Button onPress={allow}>Oui, me prévenir</Button>}>
       <Illus name="hearts" size={170} />
       <H1 center>Savoir quand {love} pense à toi ?</H1>
       <Body center>Honey te prévient seulement pour les moments à deux : un « tu me manques », une réponse de {love}.</Body>
