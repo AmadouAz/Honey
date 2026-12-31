@@ -14,6 +14,16 @@ const useColors = () => useUnistyles().theme.colors;
 
 /* ---------- Buttons ---------- */
 
+/** Apple logo, tinted with the text color (Apple allows the white-with-outline style). */
+export function AppleLogo({ size = 20 }: { size?: number }) {
+  const c = useColors();
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden>
+      <Path fill={c.linkColor} d="M16.37 1.43c0 1.14-.46 2.22-1.2 3.01-.8.86-2.1 1.52-3.15 1.43-.13-1.1.42-2.27 1.14-3.03.8-.85 2.18-1.48 3.21-1.41zM20.5 17.1c-.55 1.27-.81 1.84-1.52 2.96-.99 1.57-2.39 3.52-4.12 3.54-1.54.01-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.78-4.04-3.35C.01 15.9-.28 10.9 1.43 8.27c1.21-1.87 3.12-2.96 4.92-2.96 1.83 0 2.98 1.01 4.5 1.01 1.47 0 2.36-1.01 4.49-1.01 1.6 0 3.29.87 4.5 2.38-3.95 2.17-3.31 7.8.66 9.41z" />
+    </Svg>
+  );
+}
+
 /** Official multicolor Google "G" mark. */
 export function GoogleLogo({ size = 20 }: { size?: number }) {
   return (

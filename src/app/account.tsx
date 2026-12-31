@@ -1,18 +1,16 @@
-import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Text } from 'react-native';
-import { StyleSheet, useUnistyles } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { appleSignInEnabled, useAuth, type SignInResult } from '@/auth';
-import { Button, GoogleLogo } from '@/components/honey-ui';
+import { AppleLogo, Button, GoogleLogo } from '@/components/honey-ui';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Account() {
   const { love, joinCode, finishSignIn } = useAppState();
   const { session, signInWithGoogle, signInWithApple } = useAuth();
-  const { rt } = useUnistyles();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
@@ -37,14 +35,7 @@ export default function Account() {
 
   const google = <Button key="google" variant="secondary" leading={<GoogleLogo />} inactive={busy} onPress={() => withProvider(signInWithGoogle)}>Se connecter avec Google</Button>;
   const apple = appleSignInEnabled && (
-    <AppleAuthentication.AppleAuthenticationButton
-      key="apple"
-      buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-      buttonStyle={rt.colorScheme === 'dark' ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-      cornerRadius={18}
-      style={styles.apple}
-      onPress={() => withProvider(signInWithApple)}
-    />
+    <Button key="apple" variant="secondary" leading={<AppleLogo />} inactive={busy} onPress={() => withProvider(signInWithApple)}>Se connecter avec Apple</Button>
   );
 
   return (
@@ -72,7 +63,6 @@ export default function Account() {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  apple: { height: 56, alignSelf: 'stretch' },
   error: { fontFamily: theme.fonts.text, fontSize: 14, lineHeight: 20, color: theme.colors.error },
   mentions: { fontFamily: theme.fonts.text, fontSize: 14, lineHeight: 20, color: theme.colors.softText, marginTop: 4 },
 }));
