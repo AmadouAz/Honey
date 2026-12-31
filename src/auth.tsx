@@ -11,8 +11,6 @@ type Auth = {
   /** Each method resolves to an error message, or undefined on success. */
   sendEmailCode: (email: string) => Promise<string | undefined>;
   verifyEmailCode: (email: string, code: string) => Promise<string | undefined>;
-  /** Development only: sign in a dashboard-created test account, no email involved. */
-  signInWithPassword: (email: string, password: string) => Promise<string | undefined>;
   signOut: () => Promise<void>;
 };
 
@@ -50,7 +48,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ready,
       sendEmailCode: async (email) => (await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } })).error?.message,
       verifyEmailCode: async (email, code) => (await supabase.auth.verifyOtp({ email, token: code, type: 'email' })).error?.message,
-      signInWithPassword: async (email, password) => (await supabase.auth.signInWithPassword({ email, password })).error?.message,
       signOut: async () => void (await supabase.auth.signOut()),
     }),
     [session, ready],
