@@ -1,26 +1,26 @@
 import { router } from 'expo-router';
 
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function CoucouEnvoye() {
-  const { amour } = useEtat();
+export default function HelloSent() {
+  const { amour } = useAppState();
   return (
     <Page
       retour={false}
       centre
       pied={
         <>
-          <Bouton variante="secondaire" onPress={() => router.dismissTo('/accueil')}>
+          <Button variante="secondaire" onPress={() => router.dismissTo('/home')}>
             Retour à l’accueil
-          </Bouton>
-          <Lien onPress={() => router.replace('/coucou')}>En envoyer un autre</Lien>
+          </Button>
+          <TextLink onPress={() => router.replace('/hello')}>En envoyer un autre</TextLink>
         </>
       }>
       <Illus nom="avion" taille={190} />
       <H1 centre>C’est parti !</H1>
-      <Corps centre>Ton petit signe est en route. {amour} va sentir une douce vibration.</Corps>
+      <Body centre>Ton petit signe est en route. {amour} va sentir une douce vibration.</Body>
     </Page>
   );
 }

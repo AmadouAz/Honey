@@ -3,23 +3,23 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone } from '@/components/icone';
-import { Bouton, Champ } from '@/components/honey-ui';
+import { Icon } from '@/components/icon';
+import { Button, Field } from '@/components/honey-ui';
 import { Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
 const QUESTION = 'Quelle chanson te fait penser à nous ?';
 const REPONSE_AMOUR = 'Celle qu’on chantait au maquis le soir de notre premier rendez-vous.';
 
-export default function QuestionDuJour() {
-  const { amour } = useEtat();
+export default function DailyQuestion() {
+  const { amour } = useAppState();
   const { theme } = useUnistyles();
   const [texte, setTexte] = useState('');
   const [envoyee, setEnvoyee] = useState(false);
 
   if (envoyee) {
     return (
-      <Page titre="Question du jour" pied={<Bouton onPress={() => router.back()}>Continuer</Bouton>}>
+      <Page titre="Question du jour" pied={<Button onPress={() => router.back()}>Continuer</Button>}>
         <Text style={styles.question}>{QUESTION}</Text>
         <View style={[styles.bulle, { backgroundColor: theme.colors.teal }]}>
           <Text style={[styles.bulleNom, { color: theme.colors.aqua }]}>{amour}</Text>
@@ -39,18 +39,18 @@ export default function QuestionDuJour() {
   }
 
   return (
-    <Page titre="Question du jour" pied={<Bouton desactive={!texte.trim()} onPress={() => setEnvoyee(true)}>Envoyer ma réponse</Bouton>}>
+    <Page titre="Question du jour" pied={<Button desactive={!texte.trim()} onPress={() => setEnvoyee(true)}>Envoyer ma réponse</Button>}>
       <Text style={styles.question}>{QUESTION}</Text>
       <View style={styles.verrou}>
         <Text style={styles.bulleNom}>Réponse de {amour}</Text>
         <View style={styles.barre} />
         <View style={[styles.barre, { width: '60%' }]} />
         <View style={styles.ligne}>
-          <Icone nom="cadenas" taille={14} couleur={theme.colors.lien} />
+          <Icon nom="cadenas" taille={14} couleur={theme.colors.lien} />
           <Text style={styles.petit}>Réponds pour voir la réponse de {amour}.</Text>
         </View>
       </View>
-      <Champ label="Ta réponse" placeholder="Écris ta réponse…" value={texte} onChangeText={setTexte} multiline style={{ minHeight: 130, textAlignVertical: 'top', paddingTop: 14 }} />
+      <Field label="Ta réponse" placeholder="Écris ta réponse…" value={texte} onChangeText={setTexte} multiline style={{ minHeight: 130, textAlignVertical: 'top', paddingTop: 14 }} />
     </Page>
   );
 }

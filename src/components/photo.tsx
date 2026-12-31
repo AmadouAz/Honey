@@ -4,10 +4,10 @@ import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { Illus } from '@/components/page';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
-export function useChoixPhoto() {
-  const { maj } = useEtat();
+export function usePhotoPicker() {
+  const { maj } = useAppState();
   const garder = (r: ImagePicker.ImagePickerResult) => {
     if (!r.canceled) maj({ photo: r.assets[0].uri });
     return !r.canceled;
@@ -22,7 +22,7 @@ export function useChoixPhoto() {
 }
 
 export function AvatarPhoto({ taille = 180, lettre }: { taille?: number; lettre?: string }) {
-  const { photo } = useEtat();
+  const { photo } = useAppState();
   const { theme } = useUnistyles();
   return (
     <View style={[styles.avatar, { width: taille, height: taille, borderRadius: taille / 2 }]}>

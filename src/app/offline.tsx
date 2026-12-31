@@ -2,26 +2,26 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone } from '@/components/icone';
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
+import { Icon } from '@/components/icon';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
 
-export default function HorsLigne() {
+export default function Offline() {
   const { theme } = useUnistyles();
   return (
     <Page
       centre
       pied={
         <>
-          <Bouton onPress={() => router.back()}>Réessayer maintenant</Bouton>
-          <Lien onPress={() => router.dismissTo('/accueil')}>Retour à l’accueil</Lien>
+          <Button onPress={() => router.back()}>Réessayer maintenant</Button>
+          <TextLink onPress={() => router.dismissTo('/home')}>Retour à l’accueil</TextLink>
         </>
       }>
       <Illus nom="potEtourdi" taille={190} />
       <H1 centre>Le réseau fait une pause</H1>
-      <Corps centre>Pas de souci : ton « tu me manques » partira tout seul dès que le réseau revient.</Corps>
+      <Body centre>Pas de souci : ton « tu me manques » partira tout seul dès que le réseau revient.</Body>
       <View style={styles.carte}>
-        <Icone nom="horloge" taille={22} couleur={theme.colors.lien} />
+        <Icon nom="horloge" taille={22} couleur={theme.colors.lien} />
         <View>
           <Text style={styles.titre}>En attente d’envoi</Text>
           <Text style={styles.petit}>Tu me manques, 18 h 42</Text>

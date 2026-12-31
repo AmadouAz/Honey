@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function InvitationEnvoyee() {
-  const { amour, maj } = useEtat();
+export default function InvitationSent() {
+  const { amour, maj } = useAppState();
   const fin = () => {
     maj({ lie: false });
-    router.replace('/accueil');
+    router.replace('/home');
   };
   return (
     <Page
@@ -16,13 +16,13 @@ export default function InvitationEnvoyee() {
       centre
       pied={
         <>
-          <Bouton onPress={fin}>Oui, me prévenir</Bouton>
-          <Lien onPress={fin}>Plus tard</Lien>
+          <Button onPress={fin}>Oui, me prévenir</Button>
+          <TextLink onPress={fin}>Plus tard</TextLink>
         </>
       }>
       <Illus nom="enveloppe" taille={220} />
       <H1 centre>Invitation envoyée !</H1>
-      <Corps centre>Active les notifications pour savoir dès que {amour} arrive et répond.</Corps>
+      <Body centre>Active les notifications pour savoir dès que {amour} arrive et répond.</Body>
     </Page>
   );
 }

@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-export type IconeNom =
+export type IconName =
   | 'retour'
   | 'camera'
   | 'galerie'
@@ -23,11 +23,11 @@ export type IconeNom =
   | 'coche'
   | 'horloge';
 
-type Props = { nom: IconeNom; taille?: number; couleur: string };
+type Props = { nom: IconName; taille?: number; couleur: string };
 
 const COEUR = 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
 
-export function Icone({ nom, taille = 22, couleur }: Props) {
+export function Icon({ nom, taille = 22, couleur }: Props) {
   const trait = {
     fill: 'none',
     stroke: couleur,

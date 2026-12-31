@@ -1,13 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { Bouton, DessinVue } from '@/components/honey-ui';
+import { Button, DrawingView } from '@/components/honey-ui';
 import { Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
 /** Détail d'un coucou (Souvenirs) ou ouverture depuis la notification (?notif=1). */
-export default function CoucouRecu() {
+export default function HelloReceived() {
   const { id, notif } = useLocalSearchParams<{ id?: string; notif?: string }>();
-  const { coucous, amour } = useEtat();
+  const { coucous, amour } = useAppState();
   const c = coucous.find((x) => x.id === id);
   const titre = notif ? 'Awa pense à toi' : c?.sens === 'envoye' ? `Envoyé à ${amour}` : `Reçu de ${amour}`;
   const sous = notif ? 'Awa t’a envoyé un dessin · à l’instant' : c?.quand;
@@ -17,13 +17,13 @@ export default function CoucouRecu() {
       sousTitre={sous}
       pied={
         <>
-          <Bouton onPress={() => router.back()}>💛 Envoyer un cœur</Bouton>
-          <Bouton variante="secondaire" onPress={() => router.push('/coucou')}>
+          <Button onPress={() => router.back()}>💛 Envoyer un cœur</Button>
+          <Button variante="secondaire" onPress={() => router.push('/hello')}>
             ✏️ Répondre par un dessin
-          </Bouton>
+          </Button>
         </>
       }>
-      <DessinVue traits={c?.traits} />
+      <DrawingView traits={c?.traits} />
     </Page>
   );
 }

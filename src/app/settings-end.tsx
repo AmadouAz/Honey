@@ -1,28 +1,28 @@
 import { router } from 'expo-router';
 
-import { Bouton } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function Fin() {
-  const { amour, maj } = useEtat();
+export default function End() {
+  const { amour, maj } = useAppState();
   return (
     <Page
       retour={false}
       centre
       pied={
-        <Bouton
+        <Button
           onPress={() => {
             maj({ lie: false, dates: [], coucous: [] });
             router.dismissAll();
             router.replace('/');
           }}>
           Revenir au début
-        </Bouton>
+        </Button>
       }>
       <Illus nom="coeurBrise" taille={140} />
       <H1 centre>C’est fini pour vous deux</H1>
-      <Corps centre>Votre espace a été supprimé et {amour} en a été informé. Tu pourras inviter quelqu’un d’autre quand tu seras prêt(e).</Corps>
+      <Body centre>Votre espace a été supprimé et {amour} en a été informé. Tu pourras inviter quelqu’un d’autre quand tu seras prêt(e).</Body>
     </Page>
   );
 }

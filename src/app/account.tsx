@@ -2,28 +2,28 @@ import { router } from 'expo-router';
 import { Text } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function Compte() {
-  const { amour } = useEtat();
+export default function Account() {
+  const { amour } = useAppState();
   return (
     <Page
       etape={[3, 3]}
       centre
       pied={
         <>
-          <Bouton onPress={() => router.push('/photo')}>Continuer avec Google</Bouton>
-          <Bouton variante="secondaire" onPress={() => router.push('/photo')}>
+          <Button onPress={() => router.push('/photo')}>Continuer avec Google</Button>
+          <Button variante="secondaire" onPress={() => router.push('/photo')}>
             Continuer avec mon numéro
-          </Bouton>
+          </Button>
           <Text style={styles.mentions}>En continuant, tu acceptes les conditions d’utilisation et la politique de confidentialité.</Text>
         </>
       }>
       <Illus nom="enveloppe" taille={170} />
       <H1 centre>Bien joué, ta réponse est prête</H1>
-      <Corps centre>Crée ton compte pour la garder et inviter {amour}. Aucun mot de passe à retenir.</Corps>
+      <Body centre>Crée ton compte pour la garder et inviter {amour}. Aucun mot de passe à retenir.</Body>
     </Page>
   );
 }

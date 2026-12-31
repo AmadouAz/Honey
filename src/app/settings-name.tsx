@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 
-import { Bouton, Champ } from '@/components/honey-ui';
-import { Corps, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, Field } from '@/components/honey-ui';
+import { Body, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function ReglagesNom() {
-  const { prenom, amour, maj } = useEtat();
+export default function SettingsName() {
+  const { prenom, amour, maj } = useAppState();
   const [valeur, setValeur] = useState(prenom);
   const [erreur, setErreur] = useState<string>();
   const enregistrer = () => {
@@ -15,9 +15,9 @@ export default function ReglagesNom() {
     router.back();
   };
   return (
-    <Page titre="Changer de nom" pied={<Bouton onPress={enregistrer}>Enregistrer</Bouton>}>
-      <Champ label="Ton prénom" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus />
-      <Corps petit>{amour} verra ton nouveau prénom tout de suite.</Corps>
+    <Page titre="Changer de nom" pied={<Button onPress={enregistrer}>Enregistrer</Button>}>
+      <Field label="Ton prénom" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus />
+      <Body petit>{amour} verra ton nouveau prénom tout de suite.</Body>
     </Page>
   );
 }

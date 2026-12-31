@@ -2,23 +2,23 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Pastille } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { TYPES_DATE, useEtat } from '@/etat';
+import { Button, Badge } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { TYPES_DATE, useAppState } from '@/state';
 
 export default function DateType() {
-  const { brouillon, maj } = useEtat();
+  const { brouillon, maj } = useAppState();
   const type = brouillon.type ?? 'anniversaire';
   const choisir = (t: (typeof TYPES_DATE)[number]) => maj({ brouillon: { ...brouillon, type: t.id, emoji: t.emoji, nom: brouillon.nom ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.nom) } });
   return (
-    <Page etape={[1, 3]} pied={<Bouton onPress={() => router.push('/date-nom')}>Continuer</Bouton>}>
+    <Page etape={[1, 3]} pied={<Button onPress={() => router.push('/date-name')}>Continuer</Button>}>
       <H1>Quel type de date ?</H1>
-      <Corps>Choisis ce que vous voulez fêter.</Corps>
+      <Body>Choisis ce que vous voulez fêter.</Body>
       <View style={styles.pastilles}>
         {TYPES_DATE.map((t) => (
-          <Pastille key={t.id} choisi={type === t.id} onPress={() => choisir(t)}>
+          <Badge key={t.id} choisi={type === t.id} onPress={() => choisir(t)}>
             {`${t.emoji} ${t.nom}`}
-          </Pastille>
+          </Badge>
         ))}
       </View>
     </Page>

@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Champ, Pastille } from '@/components/honey-ui';
-import { ChampsQuand } from '@/components/formulaire-date';
+import { Button, Field, Badge } from '@/components/honey-ui';
+import { WhenFields } from '@/components/date-form';
 import { Page } from '@/components/page';
-import { dateFr, isoDepuisFr, TYPES_DATE, useEtat } from '@/etat';
+import { dateFr, isoDepuisFr, TYPES_DATE, useAppState } from '@/state';
 
-export default function DateModifier() {
+export default function DateEdit() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { dates, ajouterDate, retirerDate } = useEtat();
+  const { dates, ajouterDate, retirerDate } = useAppState();
   const d = dates.find((x) => x.id === id);
   const [type, setType] = useState(d?.type ?? 'anniversaire');
   const [nom, setNom] = useState(d?.nom ?? '');
@@ -31,7 +31,7 @@ export default function DateModifier() {
       titre="Modifier la date"
       pied={
         <>
-          <Bouton onPress={enregistrer}>Enregistrer</Bouton>
+          <Button onPress={enregistrer}>Enregistrer</Button>
           <Pressable
             accessibilityRole="button"
             onPress={() => {
@@ -46,13 +46,13 @@ export default function DateModifier() {
       <Text style={styles.label}>Type de date</Text>
       <View style={styles.pastilles}>
         {TYPES_DATE.map((t) => (
-          <Pastille key={t.id} choisi={type === t.id} onPress={() => setType(t.id)}>
+          <Badge key={t.id} choisi={type === t.id} onPress={() => setType(t.id)}>
             {`${t.emoji} ${t.nom}`}
-          </Pastille>
+          </Badge>
         ))}
       </View>
-      <Champ label="Nom" value={nom} onChangeText={setNom} />
-      <ChampsQuand valeur={valeur} onValeur={(v) => { setValeur(v); setErreur(undefined); }} chaqueAnnee={chaqueAnnee} onChaqueAnnee={setChaqueAnnee} rappel={rappel} onRappel={setRappel} erreur={erreur} />
+      <Field label="Nom" value={nom} onChangeText={setNom} />
+      <WhenFields valeur={valeur} onValeur={(v) => { setValeur(v); setErreur(undefined); }} chaqueAnnee={chaqueAnnee} onChaqueAnnee={setChaqueAnnee} rappel={rappel} onRappel={setRappel} erreur={erreur} />
     </Page>
   );
 }

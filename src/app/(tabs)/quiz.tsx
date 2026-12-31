@@ -3,21 +3,21 @@ import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { BanniereCarte, PackCarte } from '@/components/honey-ui';
+import { CardBanner, PackCard } from '@/components/honey-ui';
 import { PACKS } from '@/quiz';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
 export default function Quiz() {
-  const { amour } = useEtat();
+  const { amour } = useAppState();
   return (
     <SafeAreaView edges={['top']} style={styles.ecran}>
       <ScrollView contentContainerStyle={styles.contenu}>
         <Text style={styles.titre}>Quiz</Text>
         <Text style={styles.sous}>Choisis un pack de cartes pour jouer à deux.</Text>
-        <BanniereCarte titre={`${amour} t’a envoyé une carte`} texte="Ne le laisse pas sans réponse" onPress={() => router.push('/pack?pack=entre-nous&koffi=1')} />
+        <CardBanner titre={`${amour} t’a envoyé une carte`} texte="Ne le laisse pas sans réponse" onPress={() => router.push('/pack?pack=entre-nous&koffi=1')} />
         <Text style={styles.section}>Packs disponibles</Text>
         {PACKS.map((p) => (
-          <PackCarte key={p.id} emoji={p.emoji} titre={p.titre} detail={p.detail} compteur={p.nouveau ? undefined : `${p.jouees} / ${p.cartes.length + p.jouees}`} nouveau={p.nouveau} onPress={() => router.push(`/pack?pack=${p.id}`)} />
+          <PackCard key={p.id} emoji={p.emoji} titre={p.titre} detail={p.detail} compteur={p.nouveau ? undefined : `${p.jouees} / ${p.cartes.length + p.jouees}`} nouveau={p.nouveau} onPress={() => router.push(`/pack?pack=${p.id}`)} />
         ))}
       </ScrollView>
     </SafeAreaView>

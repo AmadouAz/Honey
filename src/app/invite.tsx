@@ -4,47 +4,47 @@ import { useState } from 'react';
 import { Linking, Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Illus, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Illus, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
 const CODE = '7K2 QF9';
 
-export default function Inviter() {
-  const { amour, prenom } = useEtat();
+export default function Invite() {
+  const { amour, prenom } = useAppState();
   const [copie, setCopie] = useState(false);
   return (
     <Page
       retour={false}
       pied={
         <>
-          <Bouton
+          <Button
             icone="whatsapp"
             onPress={async () => {
               const texte = `${prenom} t’invite sur Honey ! Code : ${CODE}`;
               await Linking.openURL(`whatsapp://send?text=${encodeURIComponent(texte)}`).catch(() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(texte)}`));
-              router.push('/invitation-envoyee');
+              router.push('/invitation-sent');
             }}>
             Envoyer par WhatsApp
-          </Bouton>
-          <Lien onPress={() => router.replace('/accueil')}>Plus tard</Lien>
+          </Button>
+          <TextLink onPress={() => router.replace('/home')}>Plus tard</TextLink>
         </>
       }>
       <H1>Invite {amour}</H1>
-      <Corps>Honey se vit à deux. Ton lien ouvre l’app directement sur ton invitation.</Corps>
+      <Body>Honey se vit à deux. Ton lien ouvre l’app directement sur ton invitation.</Body>
       <View style={styles.code}>
         <View>
           <Text style={styles.legende}>Ou donne ce code</Text>
           <Text style={styles.valeur}>{CODE}</Text>
         </View>
-        <Bouton
+        <Button
           variante="secondaire"
           onPress={async () => {
             await Clipboard.setStringAsync(CODE.replace(' ', ''));
             setCopie(true);
           }}>
           {copie ? 'Copié' : 'Copier'}
-        </Bouton>
+        </Button>
       </View>
       <View style={{ alignItems: 'center' }}>
         <Illus nom="avion" taille={220} />

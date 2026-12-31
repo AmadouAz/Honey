@@ -3,23 +3,23 @@ import { useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, LigneReglage, Lien, QuitterRelation } from '@/components/honey-ui';
+import { Button, SettingRow, TextLink, LeaveRelationship } from '@/components/honey-ui';
 import { Page } from '@/components/page';
 import { AvatarPhoto } from '@/components/photo';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
-export default function Reglages() {
-  const { prenom, amour } = useEtat();
+export default function Settings() {
+  const { prenom, amour } = useAppState();
   const [feuille, setFeuille] = useState(false);
   return (
     <Page
       titre="Réglages"
       pied={
         <>
-          <Bouton variante="secondaire" onPress={() => setFeuille(true)}>
+          <Button variante="secondaire" onPress={() => setFeuille(true)}>
             Se déconnecter
-          </Bouton>
-          <QuitterRelation onPress={() => router.push('/reglages-quitter')} />
+          </Button>
+          <LeaveRelationship onPress={() => router.push('/settings-leave')} />
         </>
       }>
       <View style={styles.profil}>
@@ -29,9 +29,9 @@ export default function Reglages() {
           <Text style={styles.petit}>En couple avec {amour}</Text>
         </View>
       </View>
-      <LigneReglage emoji="✏️" onPress={() => router.push('/reglages-nom')}>Changer de nom</LigneReglage>
-      <LigneReglage emoji="📷" onPress={() => router.push('/reglages-photo')}>Changer de photo</LigneReglage>
-      <LigneReglage emoji="📄" onPress={() => router.push('/reglages-conditions')}>Conditions d’utilisation</LigneReglage>
+      <SettingRow emoji="✏️" onPress={() => router.push('/settings-name')}>Changer de nom</SettingRow>
+      <SettingRow emoji="📷" onPress={() => router.push('/settings-photo')}>Changer de photo</SettingRow>
+      <SettingRow emoji="📄" onPress={() => router.push('/settings-terms')}>Conditions d’utilisation</SettingRow>
 
       <Modal visible={feuille} transparent animationType="slide" onRequestClose={() => setFeuille(false)}>
         <Pressable accessibilityLabel="Fermer" style={styles.voile} onPress={() => setFeuille(false)} />
@@ -39,15 +39,15 @@ export default function Reglages() {
           <View style={styles.poignee} />
           <Text style={styles.titreFeuille}>Te déconnecter ?</Text>
           <Text style={styles.petit}>Tu pourras te reconnecter quand tu veux. Vos souvenirs restent en sécurité.</Text>
-          <Bouton
+          <Button
             onPress={() => {
               setFeuille(false);
               router.dismissAll();
               router.replace('/');
             }}>
             Se déconnecter
-          </Bouton>
-          <Lien onPress={() => setFeuille(false)}>Annuler</Lien>
+          </Button>
+          <TextLink onPress={() => setFeuille(false)}>Annuler</TextLink>
         </View>
       </Modal>
     </Page>

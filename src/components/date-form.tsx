@@ -1,8 +1,8 @@
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ChampDate, Interrupteur, Tag } from '@/components/honey-ui';
-import { isoDepuisFr, joursJusqua } from '@/etat';
+import { DateField, Toggle, Tag } from '@/components/honey-ui';
+import { isoDepuisFr, joursJusqua } from '@/state';
 
 type Props = {
   valeur: string;
@@ -15,20 +15,20 @@ type Props = {
 };
 
 /** Champ date + indication « il y a / à venir » + les deux interrupteurs. */
-export function ChampsQuand({ valeur, onValeur, chaqueAnnee, onChaqueAnnee, rappel, onRappel, erreur }: Props) {
+export function WhenFields({ valeur, onValeur, chaqueAnnee, onChaqueAnnee, rappel, onRappel, erreur }: Props) {
   const iso = isoDepuisFr(valeur);
   const j = iso ? joursJusqua(iso) : undefined;
   return (
     <View style={{ gap: 12 }}>
-      <ChampDate label="Date" valeur={valeur} onChange={onValeur} erreur={erreur} />
+      <DateField label="Date" valeur={valeur} onChange={onValeur} erreur={erreur} />
       {j !== undefined && (
         <View style={styles.ligne}>
           {j > 0 && <Tag>À venir</Tag>}
           <Text style={styles.petit}>{j > 0 ? `Dans ${j} jours` : j === 0 ? 'Aujourd’hui' : `Il y a ${-j} jours`}</Text>
         </View>
       )}
-      <Interrupteur label="Chaque année" valeur={chaqueAnnee} onChange={onChaqueAnnee} />
-      <Interrupteur label="Me le rappeler 1 semaine avant" valeur={rappel} onChange={onRappel} />
+      <Toggle label="Chaque année" valeur={chaqueAnnee} onChange={onChaqueAnnee} />
+      <Toggle label="Me le rappeler 1 semaine avant" valeur={rappel} onChange={onRappel} />
     </View>
   );
 }

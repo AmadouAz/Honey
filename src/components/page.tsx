@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone } from '@/components/icone';
-import { Progression, Retour } from '@/components/honey-ui';
+import { Icon } from '@/components/icon';
+import { Progress, Back } from '@/components/honey-ui';
 
 const ILLUS = {
   enveloppe: require('../../assets/images/illus/enveloppe.png'),
@@ -26,7 +26,7 @@ type PageProps = {
   /** Titre dans l'entête avec bouton retour rond (Réglages, Nous…) */
   titre?: string;
   sousTitre?: string;
-  /** Barre de progression des parcours */
+  /** TabBar de progression des parcours */
   etape?: [number, number];
   /** Bouton retour simple (par défaut) */
   retour?: boolean;
@@ -48,7 +48,7 @@ export function Page({ children, titre, sousTitre, etape, retour = true, centre,
         <View style={styles.entete}>
           {retour && (
             <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.back()} style={styles.rond}>
-              <Icone nom="retour" taille={20} couleur={theme.colors.texte} />
+              <Icon nom="retour" taille={20} couleur={theme.colors.texte} />
             </Pressable>
           )}
           <View style={{ flex: 1 }}>
@@ -57,11 +57,11 @@ export function Page({ children, titre, sousTitre, etape, retour = true, centre,
           </View>
         </View>
       ) : (
-        <View style={styles.enteteSimple}>{retour && <Retour onPress={() => router.back()} />}</View>
+        <View style={styles.enteteSimple}>{retour && <Back onPress={() => router.back()} />}</View>
       )}
       {etape && (
         <View style={styles.progression}>
-          <Progression etape={etape[0]} total={etape[1]} />
+          <Progress etape={etape[0]} total={etape[1]} />
         </View>
       )}
       <ScrollView
@@ -86,7 +86,7 @@ export const textes = StyleSheet.create((theme) => ({
 export function H1({ children, centre }: { children: ReactNode; centre?: boolean }) {
   return <Text accessibilityRole="header" style={[textes.h1, centre && textes.h1Centre]}>{children}</Text>;
 }
-export function Corps({ children, centre, petit }: { children: ReactNode; centre?: boolean; petit?: boolean }) {
+export function Body({ children, centre, petit }: { children: ReactNode; centre?: boolean; petit?: boolean }) {
   return <Text style={[petit ? textes.petit : textes.corps, centre && textes.h1Centre]}>{children}</Text>;
 }
 

@@ -2,34 +2,34 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Champ, Pastille } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, Field, Badge } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function DateNom() {
-  const { brouillon, maj, amour } = useEtat();
+export default function DateName() {
+  const { brouillon, maj, amour } = useAppState();
   const nom = brouillon.nom ?? '';
   const idees = ['Notre anniversaire', 'Mon anniversaire', `Anniversaire de ${amour}`];
   return (
     <Page
       etape={[2, 3]}
       pied={
-        <Bouton
+        <Button
           onPress={() => {
-            if (nom.trim()) router.push('/date-quand');
+            if (nom.trim()) router.push('/date-when');
           }}>
           Continuer
-        </Bouton>
+        </Button>
       }>
       <H1>Comment l’appeler ?</H1>
-      <Corps>Un nom que vous reconnaîtrez tout de suite.</Corps>
-      <Champ label="Nom de la date" value={nom} onChangeText={(t) => maj({ brouillon: { ...brouillon, nom: t } })} placeholder="Notre anniversaire" />
+      <Body>Un nom que vous reconnaîtrez tout de suite.</Body>
+      <Field label="Nom de la date" value={nom} onChangeText={(t) => maj({ brouillon: { ...brouillon, nom: t } })} placeholder="Notre anniversaire" />
       <Text style={styles.label}>Des idées</Text>
       <View style={styles.pastilles}>
         {idees.map((i) => (
-          <Pastille key={i} choisi={nom === i} onPress={() => maj({ brouillon: { ...brouillon, nom: i } })}>
+          <Badge key={i} choisi={nom === i} onPress={() => maj({ brouillon: { ...brouillon, nom: i } })}>
             {i}
-          </Pastille>
+          </Badge>
         ))}
       </View>
     </Page>

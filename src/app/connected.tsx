@@ -1,16 +1,16 @@
 import { router } from 'expo-router';
 
-import { Bouton, CarteCouple } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, CoupleCard } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function Relies() {
-  const { prenom, amour } = useEtat();
+export default function Connected() {
+  const { prenom, amour } = useAppState();
   return (
-    <Page retour={false} pied={<Bouton onPress={() => router.push('/notifs')}>Continuer</Bouton>}>
-      <CarteCouple fond="chaleureux" titre={`${amour} & ${prenom}`} />
+    <Page retour={false} pied={<Button onPress={() => router.push('/notifications')}>Continuer</Button>}>
+      <CoupleCard fond="chaleureux" titre={`${amour} & ${prenom}`} />
       <H1 centre>{amour} et {prenom}, vous êtes reliés !</H1>
-      <Corps centre>Votre série commence aujourd’hui. Chaque jour, une question vous attend tous les deux.</Corps>
+      <Body centre>Votre série commence aujourd’hui. Chaque jour, une question vous attend tous les deux.</Body>
     </Page>
   );
 }

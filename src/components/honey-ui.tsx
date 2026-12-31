@@ -7,8 +7,8 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay
 import Svg, { Path } from 'react-native-svg';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone, type IconeNom } from '@/components/icone';
-import type { Trait } from '@/etat';
+import { Icon, type IconName } from '@/components/icon';
+import type { Trait } from '@/state';
 
 const useCouleurs = () => useUnistyles().theme.colors;
 
@@ -18,13 +18,13 @@ type BoutonProps = {
   children: string;
   onPress?: () => void;
   variante?: 'principal' | 'secondaire';
-  icone?: IconeNom;
+  icone?: IconName;
   desactive?: boolean;
   /** Remplace la couleur du contour et du texte (actions destructrices) */
   couleur?: string;
 };
 
-export function Bouton({ children, onPress, variante = 'principal', icone, desactive, couleur }: BoutonProps) {
+export function Button({ children, onPress, variante = 'principal', icone, desactive, couleur }: BoutonProps) {
   styles.useVariants({ variante });
   const c = useCouleurs();
   return (
@@ -39,13 +39,13 @@ export function Bouton({ children, onPress, variante = 'principal', icone, desac
         desactive && (variante === 'principal' ? styles.boutonPrincipalOff : styles.boutonSecondaireOff),
         couleur ? { borderColor: couleur } : undefined,
       ]}>
-      {icone && <Icone nom={icone} taille={18} couleur={variante === 'principal' ? c.surMiel : c.lien} />}
+      {icone && <Icon nom={icone} taille={18} couleur={variante === 'principal' ? c.surMiel : c.lien} />}
       <Text style={[styles.boutonTexte, couleur ? { color: couleur } : undefined]}>{children}</Text>
     </Pressable>
   );
 }
 
-export function Lien({ children, onPress, desactive }: { children: string; onPress?: () => void; desactive?: boolean }) {
+export function TextLink({ children, onPress, desactive }: { children: string; onPress?: () => void; desactive?: boolean }) {
   return (
     <Pressable
       accessibilityRole="link"
@@ -59,7 +59,7 @@ export function Lien({ children, onPress, desactive }: { children: string; onPre
 
 /* ---------- Champ : défaut, focus, rempli, erreur, désactivé ---------- */
 
-export function Champ({ label, erreur, editable = true, ...rest }: TextInputProps & { label: string; erreur?: string }) {
+export function Field({ label, erreur, editable = true, ...rest }: TextInputProps & { label: string; erreur?: string }) {
   const [focus, setFocus] = useState(false);
   const c = useCouleurs();
   return (
@@ -79,7 +79,7 @@ export function Champ({ label, erreur, editable = true, ...rest }: TextInputProp
   );
 }
 
-export function Interrupteur({ label, valeur, onChange }: { label: string; valeur: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({ label, valeur, onChange }: { label: string; valeur: boolean; onChange: (v: boolean) => void }) {
   const c = useCouleurs();
   return (
     <View style={[styles.ligne, { justifyContent: 'space-between', minHeight: 48 }]}>
@@ -95,7 +95,7 @@ export function Interrupteur({ label, valeur, onChange }: { label: string; valeu
   );
 }
 
-export function ChampDate({ label, valeur, onChange, erreur }: { label: string; valeur: string; onChange: (v: string) => void; erreur?: string }) {
+export function DateField({ label, valeur, onChange, erreur }: { label: string; valeur: string; onChange: (v: string) => void; erreur?: string }) {
   const c = useCouleurs();
   // Masque jj/mm/aaaa : on ne garde que les chiffres et on place les « / ».
   const masque = (t: string) => {
@@ -116,7 +116,7 @@ export function ChampDate({ label, valeur, onChange, erreur }: { label: string; 
           style={[styles.champ, !!erreur && styles.champErreur]}
         />
         <View pointerEvents="none" style={styles.iconeChamp}>
-          <Icone nom="calendrier" taille={20} couleur={c.lien} />
+          <Icon nom="calendrier" taille={20} couleur={c.lien} />
         </View>
       </View>
       {!!erreur && <Text style={styles.erreur}>{erreur}</Text>}
@@ -124,9 +124,9 @@ export function ChampDate({ label, valeur, onChange, erreur }: { label: string; 
   );
 }
 
-/* ---------- Pastille de choix et tags ---------- */
+/* ---------- Badge de choix et tags ---------- */
 
-export function Pastille({ children, choisi, onPress }: { children: string; choisi?: boolean; onPress?: () => void }) {
+export function Badge({ children, choisi, onPress }: { children: string; choisi?: boolean; onPress?: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -160,13 +160,13 @@ export function Avatar({ lettre, couleur, taille = 40 }: { lettre?: string; coul
       {lettre ? (
         <Text style={[styles.avatarLettre, { fontSize: taille * 0.4, color: honey ? c.brun : c.teal }]}>{lettre}</Text>
       ) : (
-        <Icone nom="profil" taille={taille * 0.55} couleur={honey ? '#4A3608' : c.teal} />
+        <Icon nom="profil" taille={taille * 0.55} couleur={honey ? '#4A3608' : c.teal} />
       )}
     </View>
   );
 }
 
-export function AvatarsCouple({ taille = 40, lettres = true }: { taille?: number; lettres?: boolean }) {
+export function CoupleAvatars({ taille = 40, lettres = true }: { taille?: number; lettres?: boolean }) {
   return (
     <View style={styles.avatars}>
       <Avatar taille={taille} couleur="honey" lettre={lettres ? 'A' : undefined} />
@@ -208,12 +208,12 @@ function Flotte({ delai = 0, amplitude = 5, duree = 2200, style, children }: { d
 function Bulle({ fond, couleur, style, delai }: { fond: string; couleur: string; style: object; delai: number }) {
   return (
     <Flotte delai={delai} amplitude={6} style={[styles.bulle, { backgroundColor: fond }, style]}>
-      <Icone nom="profil" taille={40} couleur={couleur} />
+      <Icon nom="profil" taille={40} couleur={couleur} />
     </Flotte>
   );
 }
 
-export function CarteCouple({ fond = 'chaleureux', titre = 'Toi & Koffi' }: { fond?: keyof typeof FONDS_CLAIR; titre?: string }) {
+export function CoupleCard({ fond = 'chaleureux', titre = 'Toi & Koffi' }: { fond?: keyof typeof FONDS_CLAIR; titre?: string }) {
   const { theme, rt } = useUnistyles();
   const c = theme.colors;
   const fonds = rt.colorScheme === 'light' ? FONDS_CLAIR : FONDS_SOMBRE;
@@ -225,20 +225,20 @@ export function CarteCouple({ fond = 'chaleureux', titre = 'Toi & Koffi' }: { fo
         <Bulle fond="#FFE7B8" couleur="#7A4E00" delai={0} style={{ left: 0, top: 25 }} />
         <Bulle fond="#DDF3EF" couleur="#0B5563" delai={700} style={{ left: 58, top: 28 }} />
         <Flotte delai={300} amplitude={4} style={{ position: 'absolute', left: 53, top: 0 }}>
-          <Icone nom="coeur" taille={30} couleur={c.rose} />
+          <Icon nom="coeur" taille={30} couleur={c.rose} />
         </Flotte>
         <Flotte delai={900} amplitude={4} style={{ position: 'absolute', left: 34, top: 4 }}>
-          <Icone nom="coeur" taille={18} couleur={c.miel} />
+          <Icon nom="coeur" taille={18} couleur={c.miel} />
         </Flotte>
         <Flotte delai={1500} amplitude={4} style={{ position: 'absolute', left: 91, top: 8 }}>
-          <Icone nom="coeur" taille={20} couleur={c.miel} />
+          <Icon nom="coeur" taille={20} couleur={c.miel} />
         </Flotte>
       </View>
     </View>
   );
 }
 
-export function CarteQuestion({ question, note, onPress }: { question: string; note: string; onPress?: () => void }) {
+export function QuestionCard({ question, note, onPress }: { question: string; note: string; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.carte, { gap: 8 }]}>
@@ -247,14 +247,14 @@ export function CarteQuestion({ question, note, onPress }: { question: string; n
       </View>
       <Text style={styles.carteTitre}>{question}</Text>
       <View style={styles.ligneCentree}>
-        <Icone nom="cadenas" taille={14} couleur={c.lien} />
+        <Icon nom="cadenas" taille={14} couleur={c.lien} />
         <Text style={styles.petit}>{note}</Text>
       </View>
     </Pressable>
   );
 }
 
-export function ProchaineDate({ jours, titre, date, onPress }: { jours: string; titre: string; date: string; onPress?: () => void }) {
+export function NextDate({ jours, titre, date, onPress }: { jours: string; titre: string; date: string; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.carte, styles.ligne]}>
@@ -266,58 +266,58 @@ export function ProchaineDate({ jours, titre, date, onPress }: { jours: string; 
         <Text style={styles.carteTitre}>{titre}</Text>
         <Text style={styles.petit}>{date}</Text>
       </View>
-      <Icone nom="chevron" taille={18} couleur={c.texteDoux} />
+      <Icon nom="chevron" taille={18} couleur={c.texteDoux} />
     </Pressable>
   );
 }
 
-export function CarteInvitation({ onPress }: { onPress?: () => void }) {
+export function InvitationCard({ onPress }: { onPress?: () => void }) {
   return (
     <View style={[styles.carte, { gap: 6 }]}>
       <Text style={styles.carteTitre}>Koffi n’a pas encore rejoint</Text>
       <Text style={styles.texte}>On te prévient dès que Koffi arrive.</Text>
       <View style={{ marginTop: 8 }}>
-        <Bouton icone="envoyer" onPress={onPress}>
+        <Button icone="envoyer" onPress={onPress}>
           Renvoyer le lien
-        </Bouton>
+        </Button>
       </View>
     </View>
   );
 }
 
-export function Notification({ titre = 'Awa pense à toi', texte = 'T’a envoyé un petit dessin', droite, onPress }: { titre?: string; texte?: string; droite?: ReactNode; onPress?: () => void }) {
+export function NotificationCard({ titre = 'Awa pense à toi', texte = 'T’a envoyé un petit dessin', droite, onPress }: { titre?: string; texte?: string; droite?: ReactNode; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.carte, styles.ligne, { borderWidth: 1, padding: 10 }]}>
       <View style={styles.notifIcone}>
-        <Icone nom="coeur" taille={16} couleur={c.surMiel} />
+        <Icon nom="coeur" taille={16} couleur={c.surMiel} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.legende}>HONEY · maintenant</Text>
         <Text style={styles.carteTitre}>{titre}</Text>
         <Text style={styles.petit}>{texte}</Text>
       </View>
-      {droite ?? <Icone nom="coeur" taille={30} couleur={c.rose} />}
+      {droite ?? <Icon nom="coeur" taille={30} couleur={c.rose} />}
     </Pressable>
   );
 }
 
 /* ---------- Navigation ---------- */
 
-export type Onglet = 'accueil' | 'souvenirs' | 'nous' | 'quiz';
-const ONGLETS: [Onglet, string, IconeNom][] = [
-  ['accueil', 'Accueil', 'maison'],
-  ['souvenirs', 'Souvenirs', 'galerie'],
-  ['nous', 'Nous', 'coeurContour'],
+export type TabName = 'home' | 'memories' | 'us' | 'quiz';
+const ONGLETS: [TabName, string, IconName][] = [
+  ['home', 'Accueil', 'maison'],
+  ['memories', 'Souvenirs', 'galerie'],
+  ['us', 'Nous', 'coeurContour'],
   ['quiz', 'Quiz', 'quiz'],
 ];
 
-export function BarreBas({ actif, onChange, onCoeur }: { actif: Onglet; onChange?: (o: Onglet) => void; onCoeur?: () => void }) {
+export function BottomBar({ actif, onChange, onCoeur }: { actif: TabName; onChange?: (o: TabName) => void; onCoeur?: () => void }) {
   const c = useCouleurs();
   const onglet = ([id, nom, icone]: (typeof ONGLETS)[number]) => (
     <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: actif === id }} onPress={() => onChange?.(id)} style={styles.onglet}>
       <View style={[styles.ongletPilule, actif === id && styles.ongletActif]}>
-        <Icone nom={icone} taille={20} couleur={actif === id ? c.lien : c.texte} />
+        <Icon nom={icone} taille={20} couleur={actif === id ? c.lien : c.texte} />
       </View>
       <Text style={[styles.ongletNom, actif === id && styles.ongletNomActif]}>{nom}</Text>
     </Pressable>
@@ -328,37 +328,37 @@ export function BarreBas({ actif, onChange, onCoeur }: { actif: Onglet; onChange
       <View style={styles.onglet} />
       {ONGLETS.slice(2).map(onglet)}
       <Pressable accessibilityRole="button" accessibilityLabel="Tu me manques" onPress={onCoeur} style={styles.coeurCentre}>
-        <Icone nom="coeur" taille={26} couleur={c.surMiel} />
+        <Icon nom="coeur" taille={26} couleur={c.surMiel} />
       </Pressable>
     </View>
   );
 }
 
-export function BarreHaut({ prenom, onProfil, onNotifs }: { prenom: string; onProfil?: () => void; onNotifs?: () => void }) {
+export function TopBar({ prenom, onProfil, onNotifs }: { prenom: string; onProfil?: () => void; onNotifs?: () => void }) {
   const c = useCouleurs();
   return (
     <View style={[styles.ligne, { justifyContent: 'space-between' }]}>
       <View style={styles.ligne}>
-        <BoutonRond icone="profil" label="Profil" onPress={onProfil} />
+        <RoundButton icone="profil" label="Profil" onPress={onProfil} />
         <Text style={styles.salutation}>
           {new Date().getHours() < 18 ? 'Bonjour' : 'Bonsoir'} {prenom}
         </Text>
       </View>
-      <BoutonRond icone="cloche" label="Notifications" couleur={c.miel} onPress={onNotifs} />
+      <RoundButton icone="cloche" label="Notifications" couleur={c.miel} onPress={onNotifs} />
     </View>
   );
 }
 
-export function Retour({ onPress }: { onPress?: () => void }) {
+export function Back({ onPress }: { onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={onPress} style={styles.retour}>
-      <Icone nom="retour" taille={24} couleur={c.texte} />
+      <Icon nom="retour" taille={24} couleur={c.texte} />
     </Pressable>
   );
 }
 
-export function Progression({ etape, total }: { etape: number; total: number }) {
+export function Progress({ etape, total }: { etape: number; total: number }) {
   return (
     <View style={styles.ligne}>
       <View style={styles.piste}>
@@ -373,16 +373,16 @@ export function Progression({ etape, total }: { etape: number; total: number }) 
 
 /* ---------- Profil et réglages ---------- */
 
-export function BoutonRond({ icone, couleur, onPress, label }: { icone: IconeNom; couleur?: string; onPress?: () => void; label?: string }) {
+export function RoundButton({ icone, couleur, onPress, label }: { icone: IconName; couleur?: string; onPress?: () => void; label?: string }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label ?? icone} onPress={onPress} style={styles.rond}>
-      <Icone nom={icone} taille={18} couleur={couleur ?? c.lien} />
+      <Icon nom={icone} taille={18} couleur={couleur ?? c.lien} />
     </Pressable>
   );
 }
 
-export function CarteProfil({ prenom, statut, progression }: { prenom: string; statut: string; progression: number }) {
+export function ProfileCard({ prenom, statut, progression }: { prenom: string; statut: string; progression: number }) {
   return (
     <View style={{ gap: 10 }}>
       <View style={[styles.carte, styles.ligne]}>
@@ -399,18 +399,18 @@ export function CarteProfil({ prenom, statut, progression }: { prenom: string; s
   );
 }
 
-export function LigneReglage({ emoji, children, onPress }: { emoji: string; children: string; onPress?: () => void }) {
+export function SettingRow({ emoji, children, onPress }: { emoji: string; children: string; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.carte, styles.ligne, { minHeight: 52, paddingVertical: 8 }]}>
       <Text>{emoji}</Text>
       <Text style={[styles.carteTitre, { flex: 1 }]}>{children}</Text>
-      <Icone nom="chevron" taille={16} couleur={c.texteDoux} />
+      <Icon nom="chevron" taille={16} couleur={c.texteDoux} />
     </Pressable>
   );
 }
 
-export function QuitterRelation({ onPress }: { onPress?: () => void }) {
+export function LeaveRelationship({ onPress }: { onPress?: () => void }) {
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={styles.quitter}>
       <Text style={styles.quitterTexte}>💔 Quitter la relation</Text>
@@ -420,7 +420,7 @@ export function QuitterRelation({ onPress }: { onPress?: () => void }) {
 
 /* ---------- Listes et données ---------- */
 
-export function DateImportante({ jour, mois, titre, delai, couleur, onPress }: { jour: string; mois: string; titre: string; delai: string; couleur: 'honey' | 'rose'; onPress?: () => void }) {
+export function ImportantDate({ jour, mois, titre, delai, couleur, onPress }: { jour: string; mois: string; titre: string; delai: string; couleur: 'honey' | 'rose'; onPress?: () => void }) {
   const c = useCouleurs();
   const fond = couleur === 'honey' ? c.mielTeinte : c.roseTeinte;
   const texte = couleur === 'honey' ? c.texteMiel : c.texteRose;
@@ -438,7 +438,7 @@ export function DateImportante({ jour, mois, titre, delai, couleur, onPress }: {
   );
 }
 
-export function Statistique({ valeur, label, couleur = 'honey' }: { valeur: string; label: string; couleur?: 'honey' | 'teal' | 'rose' }) {
+export function Stat({ valeur, label, couleur = 'honey' }: { valeur: string; label: string; couleur?: 'honey' | 'teal' | 'rose' }) {
   const c = useCouleurs();
   const teinte = { honey: c.texteMiel, teal: c.lien, rose: c.rose }[couleur];
   return (
@@ -449,7 +449,7 @@ export function Statistique({ valeur, label, couleur = 'honey' }: { valeur: stri
   );
 }
 
-export function Souvenir({ sens, titre, detail, onPress, traits }: { sens: 'recu' | 'envoye'; titre: string; detail: string; onPress?: () => void; traits?: Trait[] }) {
+export function Memory({ sens, titre, detail, onPress, traits }: { sens: 'recu' | 'envoye'; titre: string; detail: string; onPress?: () => void; traits?: Trait[] }) {
   const c = useCouleurs();
   return (
     <View style={styles.ligne}>
@@ -467,7 +467,7 @@ export function Souvenir({ sens, titre, detail, onPress, traits }: { sens: 'recu
   );
 }
 
-export function PackCarte({ titre, detail, compteur, nouveau, emoji, onPress }: { titre: string; detail: string; compteur?: string; nouveau?: boolean; emoji: string; onPress?: () => void }) {
+export function PackCard({ titre, detail, compteur, nouveau, emoji, onPress }: { titre: string; detail: string; compteur?: string; nouveau?: boolean; emoji: string; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.carte, styles.ligne]}>
@@ -492,7 +492,7 @@ export function PackCarte({ titre, detail, compteur, nouveau, emoji, onPress }: 
   );
 }
 
-export function BanniereCarte({ titre, texte, onPress }: { titre: string; texte: string; onPress?: () => void }) {
+export function CardBanner({ titre, texte, onPress }: { titre: string; texte: string; onPress?: () => void }) {
   const c = useCouleurs();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.banniere, styles.ligne]}>
@@ -500,7 +500,7 @@ export function BanniereCarte({ titre, texte, onPress }: { titre: string; texte:
         <Text style={[styles.carteTitre, { color: c.texteMiel }]}>{titre}</Text>
         <Text style={[styles.petit, { color: c.texteMiel }]}>{texte}</Text>
       </View>
-      <Icone nom="chevron" taille={18} couleur={c.miel} />
+      <Icon nom="chevron" taille={18} couleur={c.miel} />
     </Pressable>
   );
 }
@@ -530,7 +530,7 @@ export const EXEMPLE: Trait[] = [
 
 
 /** Zone de dessin : tableau carré, palette, annuler et gomme. */
-export function Dessin({ onActif, onTraits }: { onActif?: (actif: boolean) => void; onTraits?: (t: Trait[]) => void }) {
+export function Drawing({ onActif, onTraits }: { onActif?: (actif: boolean) => void; onTraits?: (t: Trait[]) => void }) {
   const c = useCouleurs();
   const [traits, setTraits] = useState<Trait[]>(EXEMPLE);
   const [couleur, setCouleur] = useState(0);
@@ -565,8 +565,8 @@ export function Dessin({ onActif, onTraits }: { onActif?: (actif: boolean) => vo
   return (
     <View style={styles.dessin}>
       <View style={styles.ligne}>
-        <BoutonRond icone="annuler" label="Annuler" onPress={() => setTraits((t) => t.slice(0, -1))} />
-        <BoutonRond icone="gomme" label="Gomme" couleur={gomme ? c.miel : undefined} onPress={() => setGomme((g) => !g)} />
+        <RoundButton icone="annuler" label="Annuler" onPress={() => setTraits((t) => t.slice(0, -1))} />
+        <RoundButton icone="gomme" label="Gomme" couleur={gomme ? c.miel : undefined} onPress={() => setGomme((g) => !g)} />
       </View>
       <View style={styles.ligne}>
         {palette.map((col, i) => (
@@ -599,7 +599,7 @@ export function Dessin({ onActif, onTraits }: { onActif?: (actif: boolean) => vo
 }
 
 /** Affiche un dessin (traits) sans le rendre modifiable. */
-export function DessinVue({ traits = EXEMPLE }: { traits?: Trait[] }) {
+export function DrawingView({ traits = EXEMPLE }: { traits?: Trait[] }) {
   const c = useCouleurs();
   const palette = [c.rose, c.miel, c.mielClair, c.aqua, c.teal, c.brun];
   return (
@@ -614,12 +614,12 @@ export function DessinVue({ traits = EXEMPLE }: { traits?: Trait[] }) {
 }
 
 /** Bandeau dans une carte de quiz : « Pareil ! », « Koffi t'a envoyé cette carte »… */
-export function BandeauQuiz({ titre, texte, ton }: { titre: string; texte: string; ton: 'honey' | 'aqua' }) {
+export function QuizBanner({ titre, texte, ton }: { titre: string; texte: string; ton: 'honey' | 'aqua' }) {
   const c = useCouleurs();
   const fond = ton === 'honey' ? c.miel : c.aqua;
   return (
     <View style={[styles.bandeauQuiz, { backgroundColor: fond }]}>
-      <Icone nom="galerie" taille={20} couleur={c.surMiel} />
+      <Icon nom="galerie" taille={20} couleur={c.surMiel} />
       <View style={{ flex: 1 }}>
         <Text style={[styles.carteTitre, { color: c.surMiel, fontSize: 14 }]}>{titre}</Text>
         <Text style={[styles.petit, { color: c.surMiel }]}>{texte}</Text>
@@ -632,7 +632,7 @@ export function BandeauQuiz({ titre, texte, ton }: { titre: string; texte: strin
 
 export type EtatQuiz = 'defaut' | 'choisie' | 'pareil' | 'pasPareil';
 
-export function CarteQuiz({ etat = 'defaut', question, reponses, onChoisir, entete, grande, choix = 0, koffi = 1 }: { etat?: EtatQuiz; question: string; reponses: [string, string]; onChoisir?: (i: number) => void; entete?: ReactNode; grande?: boolean; choix?: number; koffi?: number }) {
+export function QuizCard({ etat = 'defaut', question, reponses, onChoisir, entete, grande, choix = 0, koffi = 1 }: { etat?: EtatQuiz; question: string; reponses: [string, string]; onChoisir?: (i: number) => void; entete?: ReactNode; grande?: boolean; choix?: number; koffi?: number }) {
   const c = useCouleurs();
   const tag = entete ?? (etat === 'pareil' ? <Tag type="aqua">Pareil !</Tag> : etat === 'pasPareil' ? <TagPasPareil /> : <Tag>Entre nous</Tag>);
   const rempli = { backgroundColor: c.aqua, borderColor: c.lien };
@@ -680,7 +680,7 @@ function TagPasPareil() {
 const SEUIL_SWIPE = 90;
 
 /** Pile de cartes : glisse la carte du dessus à gauche ou à droite pour passer à la suivante. */
-export function PileCartes({ cartes, plein }: { cartes: ReactNode[]; plein?: boolean }) {
+export function CardStack({ cartes, plein }: { cartes: ReactNode[]; plein?: boolean }) {
   const [index, setIndex] = useState(0);
   const x = useSharedValue(0);
   const largeur = useSharedValue(360);

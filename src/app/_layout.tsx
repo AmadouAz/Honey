@@ -11,7 +11,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { EtatProvider } from '@/etat';
+import { StateProvider } from '@/state';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -27,9 +27,9 @@ export default function RootLayout() {
     // Raccourci du menu développeur (secouer le téléphone) vers l'écran de tous les composants.
     registerDevMenuItems([
       { name: 'Design system', callback: () => router.push('/design-system') },
-      { name: 'Aperçu : notification coucou', callback: () => router.push('/apercu?type=coucou') },
-      { name: 'Aperçu : notification date', callback: () => router.push('/apercu?type=date') },
-      { name: 'Écran : pas de réseau', callback: () => router.push('/hors-ligne') },
+      { name: 'Aperçu : notification coucou', callback: () => router.push('/preview?type=coucou') },
+      { name: 'Aperçu : notification date', callback: () => router.push('/preview?type=date') },
+      { name: 'Écran : pas de réseau', callback: () => router.push('/offline') },
     ]);
   }, []);
 
@@ -43,9 +43,9 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
     <ThemeProvider value={rt.colorScheme === 'light' ? DefaultTheme : DarkTheme}>
       <StatusBar style="auto" />
-      <EtatProvider>
+      <StateProvider>
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.ecran } }} />
-      </EtatProvider>
+      </StateProvider>
     </ThemeProvider>
     </GestureHandlerRootView>
   );

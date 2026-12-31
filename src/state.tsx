@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 
 export type Trait = { d: string; couleur: number; epaisseur: number };
 export type TypeDate = { id: string; emoji: string; nom: string };
-export type DateImportante = { id: string; type: string; emoji: string; nom: string; date: string; chaqueAnnee: boolean; rappel: boolean };
+export type ImportantDate = { id: string; type: string; emoji: string; nom: string; date: string; chaqueAnnee: boolean; rappel: boolean };
 export type Coucou = { id: string; sens: 'recu' | 'envoye'; quand: string; heure: string; jour: string; traits?: Trait[] };
 
 export const TYPES_DATE: TypeDate[] = [
@@ -24,12 +24,12 @@ type Etat = {
   reponse: string;
   lie: boolean;
   photo?: string;
-  dates: DateImportante[];
+  dates: ImportantDate[];
   coucous: Coucou[];
   /** date en cours de création ou de modification */
-  brouillon: Partial<DateImportante>;
+  brouillon: Partial<ImportantDate>;
   maj: (p: Partial<Omit<Etat, 'maj' | 'ajouterDate' | 'retirerDate' | 'ajouterCoucou'>>) => void;
-  ajouterDate: (d: DateImportante) => void;
+  ajouterDate: (d: ImportantDate) => void;
   retirerDate: (id: string) => void;
   ajouterCoucou: (c: Coucou) => void;
 };
@@ -37,7 +37,7 @@ type Etat = {
 const Contexte = createContext<Etat | null>(null);
 
 // Données de démonstration : à remplacer par le serveur.
-export function EtatProvider({ children }: { children: ReactNode }) {
+export function StateProvider({ children }: { children: ReactNode }) {
   const [etat, setEtat] = useState({
     prenom: 'Awa',
     amour: 'Koffi',
@@ -48,14 +48,14 @@ export function EtatProvider({ children }: { children: ReactNode }) {
     dates: [
       { id: '1', type: 'anniversaire', emoji: '🎂', nom: 'Notre anniversaire', date: jourIso(12), chaqueAnnee: true, rappel: true },
       { id: '2', type: 'anniversaire', emoji: '🎂', nom: 'Anniversaire de Koffi', date: jourIso(92), chaqueAnnee: true, rappel: false },
-    ] as DateImportante[],
+    ] as ImportantDate[],
     coucous: [
       { id: 'a', sens: 'recu', jour: 'Aujourd’hui', heure: '21:42', quand: 'Aujourd’hui · 21:42' },
       { id: 'b', sens: 'envoye', jour: 'Aujourd’hui', heure: '18:05', quand: 'Aujourd’hui · 18:05' },
       { id: 'c', sens: 'envoye', jour: 'Hier', heure: '22:10', quand: 'Hier · 22:10' },
       { id: 'd', sens: 'recu', jour: 'Dimanche 21 décembre', heure: '09:12', quand: 'Dimanche 21 décembre · 09:12' },
     ] as Coucou[],
-    brouillon: {} as Partial<DateImportante>,
+    brouillon: {} as Partial<ImportantDate>,
   });
   const valeur = useMemo<Etat>(
     () => ({
@@ -70,9 +70,9 @@ export function EtatProvider({ children }: { children: ReactNode }) {
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;
 }
 
-export function useEtat() {
+export function useAppState() {
   const e = useContext(Contexte);
-  if (!e) throw new Error('useEtat hors EtatProvider');
+  if (!e) throw new Error('useAppState hors StateProvider');
   return e;
 }
 

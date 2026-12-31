@@ -1,24 +1,24 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 
-import { Bouton, Champ } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { Button, Field } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
-export default function Amour() {
-  const { amour, maj } = useEtat();
+export default function Love() {
+  const { amour, maj } = useAppState();
   const [valeur, setValeur] = useState(amour);
   const [erreur, setErreur] = useState<string>();
   const continuer = () => {
     if (!valeur.trim()) return setErreur('Entre un prénom pour continuer');
     maj({ amour: valeur.trim() });
-    router.push('/depuis');
+    router.push('/since');
   };
   return (
-    <Page etape={[2, 3]} pied={<Bouton onPress={continuer}>Continuer</Bouton>}>
+    <Page etape={[2, 3]} pied={<Button onPress={continuer}>Continuer</Button>}>
       <H1>💞 Et ton amour ?</H1>
-      <Corps>Comment s’appelle ta moitié ?</Corps>
-      <Champ label="Le prénom de ton amour" placeholder="Ex. Koffi" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus returnKeyType="next" onSubmitEditing={continuer} />
+      <Body>Comment s’appelle ta moitié ?</Body>
+      <Field label="Le prénom de ton amour" placeholder="Ex. Koffi" value={valeur} onChangeText={(t) => { setValeur(t); setErreur(undefined); }} erreur={erreur} autoFocus returnKeyType="next" onSubmitEditing={continuer} />
     </Page>
   );
 }

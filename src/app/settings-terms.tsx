@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Corps, Page } from '@/components/page';
+import { Body, Page } from '@/components/page';
 
 const ARTICLES: [string, string][] = [
   ['1. Le service', 'Honey est une application pour deux personnes. Elle sert à partager des moments, des questions et des petits signes avec la personne que tu as invitée.'],
@@ -10,10 +10,10 @@ const ARTICLES: [string, string][] = [
   ['4. Nous contacter', 'Une question sur ces conditions ? Écris-nous depuis l’application, nous te répondons vite.'],
 ];
 
-export default function Conditions() {
+export default function Terms() {
   return (
     <Page titre="Conditions d’utilisation">
-      <Corps petit>Dernière mise à jour : 1 décembre 2026</Corps>
+      <Body petit>Dernière mise à jour : 1 décembre 2026</Body>
       {ARTICLES.map(([titre, texte]) => (
         <View key={titre} style={styles.carte}>
           <Text style={styles.titre}>{titre}</Text>

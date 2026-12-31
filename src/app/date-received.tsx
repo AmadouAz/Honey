@@ -2,13 +2,13 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Lien, Tag } from '@/components/honey-ui';
+import { Button, TextLink, Tag } from '@/components/honey-ui';
 import { Page } from '@/components/page';
-import { dateLongue, joursJusqua, useEtat } from '@/etat';
+import { dateLongue, joursJusqua, useAppState } from '@/state';
 
 /** Ouverture depuis la notification « Awa a ajouté une date ». */
-export default function DateRecue() {
-  const { dates, amour } = useEtat();
+export default function DateReceived() {
+  const { dates, amour } = useAppState();
   const d = dates[dates.length - 1];
   if (!d) return null;
   const j = joursJusqua(d.date);
@@ -17,8 +17,8 @@ export default function DateRecue() {
       titre="Nouvelle date"
       pied={
         <>
-          <Bouton onPress={() => router.back()}>{`💛 Envoyer un cœur à ${amour}`}</Bouton>
-          <Lien onPress={() => router.dismissTo('/nous')}>Voir dans Nous</Lien>
+          <Button onPress={() => router.back()}>{`💛 Envoyer un cœur à ${amour}`}</Button>
+          <TextLink onPress={() => router.dismissTo('/us')}>Voir dans Nous</TextLink>
         </>
       }>
       <View style={styles.carte}>

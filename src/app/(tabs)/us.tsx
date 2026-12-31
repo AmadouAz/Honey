@@ -3,11 +3,11 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AvatarsCouple, Bouton, BoutonRond, DateImportante, Statistique, Tag } from '@/components/honey-ui';
-import { delaiTexte, jourDe, joursJusqua, moisCourt, useEtat } from '@/etat';
+import { CoupleAvatars, Button, RoundButton, ImportantDate, Stat, Tag } from '@/components/honey-ui';
+import { delaiTexte, jourDe, joursJusqua, moisCourt, useAppState } from '@/state';
 
 export default function Nous() {
-  const { depuis, dates } = useEtat();
+  const { depuis, dates } = useAppState();
   const jours = -joursJusqua(depuis);
   const palier = Math.ceil((jours + 1) / 100) * 100;
   const debut = palier - 100;
@@ -17,11 +17,11 @@ export default function Nous() {
       <ScrollView contentContainerStyle={styles.contenu}>
         <View style={styles.entete}>
           <Text style={styles.titre}>Nous</Text>
-          <BoutonRond icone="reglages" label="Réglages" onPress={() => router.push('/reglages')} />
+          <RoundButton icone="reglages" label="Réglages" onPress={() => router.push('/settings')} />
         </View>
 
         <View style={styles.bilan}>
-          <AvatarsCouple taille={44} />
+          <CoupleAvatars taille={44} />
           <Text style={styles.jours}>{jours}</Text>
           <Text style={styles.joursLabel}>jours ensemble</Text>
           <View style={styles.piste}>
@@ -36,24 +36,24 @@ export default function Nous() {
           <View style={styles.vide}>
             <Text style={styles.videTitre}>Aucune date pour l’instant</Text>
             <Text style={styles.videTexte}>Ajoutez un anniversaire 🎂, une rencontre 💞 ou un voyage à venir ✈️</Text>
-            <Bouton onPress={() => router.push('/date-type')}>+ Ajouter une date</Bouton>
+            <Button onPress={() => router.push('/date-type')}>+ Ajouter une date</Button>
           </View>
         ) : (
           <>
             {triees.map((d, i) => (
-              <DateImportante key={d.id} jour={jourDe(d.date)} mois={moisCourt(d.date)} titre={d.nom} delai={delaiTexte(d.date)} couleur={i % 2 === 0 ? 'honey' : 'rose'} onPress={() => router.push(`/date-modifier?id=${d.id}`)} />
+              <ImportantDate key={d.id} jour={jourDe(d.date)} mois={moisCourt(d.date)} titre={d.nom} delai={delaiTexte(d.date)} couleur={i % 2 === 0 ? 'honey' : 'rose'} onPress={() => router.push(`/date-edit?id=${d.id}`)} />
             ))}
-            <Bouton variante="secondaire" onPress={() => router.push('/date-type')}>
+            <Button variante="secondaire" onPress={() => router.push('/date-type')}>
               + Ajouter une date
-            </Bouton>
+            </Button>
           </>
         )}
 
         <Text style={styles.section}>Votre série</Text>
         <View style={styles.stats}>
-          <Statistique valeur="12" label="jours de série" />
-          <Statistique valeur="48" label="cartes jouées" couleur="teal" />
-          <Statistique valeur="68 %" label="pareilles" couleur="rose" />
+          <Stat valeur="12" label="jours de série" />
+          <Stat valeur="48" label="cartes jouées" couleur="teal" />
+          <Stat valeur="68 %" label="pareilles" couleur="rose" />
         </View>
       </ScrollView>
     </SafeAreaView>

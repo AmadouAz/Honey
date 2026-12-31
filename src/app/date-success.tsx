@@ -2,12 +2,12 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { jourDe, moisCourt, useEtat } from '@/etat';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { jourDe, moisCourt, useAppState } from '@/state';
 
-export default function DateSucces() {
-  const { dates, amour } = useEtat();
+export default function DateSuccess() {
+  const { dates, amour } = useAppState();
   const d = dates[dates.length - 1];
   return (
     <Page
@@ -15,13 +15,13 @@ export default function DateSucces() {
       centre
       pied={
         <>
-          <Bouton onPress={() => router.dismissTo('/nous')}>Voir mes dates</Bouton>
-          <Lien onPress={() => router.replace('/date-type')}>Ajouter une autre date</Lien>
+          <Button onPress={() => router.dismissTo('/us')}>Voir mes dates</Button>
+          <TextLink onPress={() => router.replace('/date-type')}>Ajouter une autre date</TextLink>
         </>
       }>
       <Text style={{ fontSize: 72 }}>{d?.emoji ?? '🎂'}</Text>
       <H1 centre>Date ajoutée !</H1>
-      <Corps centre>C’est votre première date importante. {amour} en a été informé.</Corps>
+      <Body centre>C’est votre première date importante. {amour} en a été informé.</Body>
       {d && (
         <View style={styles.recap}>
           <View style={styles.pastille}>

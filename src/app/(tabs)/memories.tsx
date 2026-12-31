@@ -3,12 +3,12 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Souvenir } from '@/components/honey-ui';
+import { Button, Memory } from '@/components/honey-ui';
 import { Illus } from '@/components/page';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
 export default function Souvenirs() {
-  const { coucous, amour } = useEtat();
+  const { coucous, amour } = useAppState();
   const jours = [...new Set(coucous.map((c) => c.jour))];
   return (
     <SafeAreaView edges={['top']} style={styles.ecran}>
@@ -20,7 +20,7 @@ export default function Souvenirs() {
             <Illus nom="enveloppe" taille={120} />
             <Text style={styles.videTitre}>Aucun coucou pour l’instant</Text>
             <Text style={styles.sous}>Envoie un petit dessin à {amour}, il restera ici.</Text>
-            <Bouton onPress={() => router.push('/coucou')}>✏️ Envoyer un coucou</Bouton>
+            <Button onPress={() => router.push('/hello')}>✏️ Envoyer un coucou</Button>
           </View>
         ) : (
           jours.map((jour) => (
@@ -29,7 +29,7 @@ export default function Souvenirs() {
               {coucous
                 .filter((c) => c.jour === jour)
                 .map((c) => (
-                  <Souvenir key={c.id} sens={c.sens} titre={c.sens === 'recu' ? `Reçu de ${amour}` : `Envoyé à ${amour}`} detail={`Un dessin · ${c.heure}`} onPress={() => router.push(`/coucou-recu?id=${c.id}`)} />
+                  <Memory key={c.id} sens={c.sens} titre={c.sens === 'recu' ? `Reçu de ${amour}` : `Envoyé à ${amour}`} detail={`Un dessin · ${c.heure}`} onPress={() => router.push(`/hello-received?id=${c.id}`)} />
                 ))}
             </View>
           ))

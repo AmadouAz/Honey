@@ -2,14 +2,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone } from '@/components/icone';
-import { Notification } from '@/components/honey-ui';
-import { useEtat } from '@/etat';
+import { Icon } from '@/components/icon';
+import { NotificationCard } from '@/components/honey-ui';
+import { useAppState } from '@/state';
 
 /** Écran verrouillé : aperçu des notifications « coucou » (type=coucou) et « date » (type=date). */
-export default function Apercu() {
+export default function Preview() {
   const { type } = useLocalSearchParams<{ type?: 'coucou' | 'date' }>();
-  const { prenom, dates } = useEtat();
+  const { prenom, dates } = useAppState();
   const { theme } = useUnistyles();
   const maintenant = new Date();
   const jour = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -20,13 +20,13 @@ export default function Apercu() {
       <Text style={styles.heure}>{maintenant.toTimeString().slice(0, 5)}</Text>
       <View style={styles.notif}>
         {type === 'date' && d ? (
-          <Notification titre={`${prenom} a ajouté une date`} texte={`${d.emoji} ${d.nom}`} droite={<Text style={{ fontSize: 30 }}>{d.emoji}</Text>} onPress={() => router.replace('/date-recue')} />
+          <NotificationCard titre={`${prenom} a ajouté une date`} texte={`${d.emoji} ${d.nom}`} droite={<Text style={{ fontSize: 30 }}>{d.emoji}</Text>} onPress={() => router.replace('/date-received')} />
         ) : (
-          <Notification onPress={() => router.replace('/coucou-recu?notif=1')} />
+          <NotificationCard onPress={() => router.replace('/hello-received?notif=1')} />
         )}
       </View>
       <View style={styles.vibration}>
-        <Icone nom="notif" taille={18} couleur={theme.colors.lien} />
+        <Icon nom="notif" taille={18} couleur={theme.colors.lien} />
         <Text style={styles.petit}>Vibration douce sur son téléphone</Text>
       </View>
     </View>

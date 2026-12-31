@@ -4,34 +4,34 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import {
-  AvatarsCouple,
-  BanniereCarte,
-  BarreBas,
-  BarreHaut,
-  Bouton,
-  BoutonRond,
-  CarteCouple,
-  CarteInvitation,
-  CarteProfil,
-  CarteQuestion,
-  CarteQuiz,
-  Champ,
-  Dessin,
-  DateImportante,
-  LigneReglage,
-  Lien,
-  Notification,
-  PackCarte,
-  Pastille,
-  PileCartes,
-  ProchaineDate,
-  Progression,
-  QuitterRelation,
-  Retour,
-  Souvenir,
-  Statistique,
+  CoupleAvatars,
+  CardBanner,
+  BottomBar,
+  TopBar,
+  Button,
+  RoundButton,
+  CoupleCard,
+  InvitationCard,
+  ProfileCard,
+  QuestionCard,
+  QuizCard,
+  Field,
+  Drawing,
+  ImportantDate,
+  SettingRow,
+  TextLink,
+  NotificationCard,
+  PackCard,
+  Badge,
+  CardStack,
+  NextDate,
+  Progress,
+  LeaveRelationship,
+  Back,
+  Memory,
+  Stat,
   Tag,
-  type Onglet,
+  type TabName,
 } from '@/components/honey-ui';
 
 const COULEURS = [
@@ -54,7 +54,7 @@ const TYPO: [string, number, 'titre' | 'texte' | 'texteGras', string][] = [
 export default function DesignSystem() {
   const { theme } = useUnistyles();
   const [pastille, setPastille] = useState(true);
-  const [onglet, setOnglet] = useState<Onglet>('accueil');
+  const [onglet, setOnglet] = useState<TabName>('home');
   const [quiz, setQuiz] = useState(0);
   const [dessine, setDessine] = useState(false);
 
@@ -84,37 +84,37 @@ export default function DesignSystem() {
               <Text style={{ fontFamily: theme.fonts[police], fontSize: taille, color: theme.colors.texte }}>{exemple}</Text>
             </View>
           ))}
-          <Lien>Plus tard</Lien>
+          <TextLink>Plus tard</TextLink>
         </Section>
 
         <Section titre="Boutons : 3 types × 3 états">
-          <Bouton>Libellé du bouton</Bouton>
-          <Bouton desactive>Libellé du bouton</Bouton>
-          <Bouton variante="secondaire">Libellé du bouton</Bouton>
-          <Bouton variante="secondaire" desactive>
+          <Button>Libellé du bouton</Button>
+          <Button desactive>Libellé du bouton</Button>
+          <Button variante="secondaire">Libellé du bouton</Button>
+          <Button variante="secondaire" desactive>
             Libellé du bouton
-          </Bouton>
+          </Button>
           <View style={styles.rangee}>
-            <Lien>Lien</Lien>
-            <Lien desactive>Lien</Lien>
+            <TextLink>Lien</TextLink>
+            <TextLink desactive>Lien</TextLink>
           </View>
         </Section>
 
         <Section titre="Champ de saisie : 5 états">
-          <Champ label="Ton prénom" placeholder="Ex. Awa" />
-          <Champ label="Ton prénom" defaultValue="Awa" />
-          <Champ label="Ton prénom" placeholder="Ex. Awa" erreur="Entre un prénom pour continuer" />
-          <Champ label="Ton prénom" placeholder="Ex. Awa" editable={false} />
+          <Field label="Ton prénom" placeholder="Ex. Awa" />
+          <Field label="Ton prénom" defaultValue="Awa" />
+          <Field label="Ton prénom" placeholder="Ex. Awa" erreur="Entre un prénom pour continuer" />
+          <Field label="Ton prénom" placeholder="Ex. Awa" editable={false} />
         </Section>
 
         <Section titre="Pastilles de choix et tags">
           <View style={styles.rangee}>
-            <Pastille choisi={!pastille} onPress={() => setPastille(false)}>
+            <Badge choisi={!pastille} onPress={() => setPastille(false)}>
               Je pense à toi
-            </Pastille>
-            <Pastille choisi={pastille} onPress={() => setPastille(true)}>
+            </Badge>
+            <Badge choisi={pastille} onPress={() => setPastille(true)}>
               Je pense à toi
-            </Pastille>
+            </Badge>
           </View>
           <View style={styles.rangee}>
             <Tag>Question du jour</Tag>
@@ -124,67 +124,67 @@ export default function DesignSystem() {
         </Section>
 
         <Section titre="Cartes">
-          <CarteCouple fond="chaleureux" />
-          <CarteCouple fond="nocturne" />
-          <CarteCouple fond="chemin" />
-          <CarteCouple fond="cercle" />
-          <CarteQuestion question="Quel petit geste de Koffi te fait toujours sourire ?" note="Koffi la verra après avoir répondu." />
-          <ProchaineDate jours="167" titre="✈️ Voyage à Lisbonne" date="14 juin 2027" />
-          <CarteInvitation />
-          <Notification />
+          <CoupleCard fond="chaleureux" />
+          <CoupleCard fond="nocturne" />
+          <CoupleCard fond="chemin" />
+          <CoupleCard fond="cercle" />
+          <QuestionCard question="Quel petit geste de Koffi te fait toujours sourire ?" note="Koffi la verra après avoir répondu." />
+          <NextDate jours="167" titre="✈️ Voyage à Lisbonne" date="14 juin 2027" />
+          <InvitationCard />
+          <NotificationCard />
         </Section>
 
         <Section titre="Navigation">
           <View style={styles.barres}>
-            <BarreBas actif={onglet} onChange={setOnglet} />
+            <BottomBar actif={onglet} onChange={setOnglet} />
           </View>
-          <BarreHaut prenom="Awa" />
-          <Retour />
-          <Progression etape={1} total={3} />
+          <TopBar prenom="Awa" />
+          <Back />
+          <Progress etape={1} total={3} />
         </Section>
 
         <Section titre="Profil et réglages">
           <View style={styles.rangee}>
-            <AvatarsCouple />
-            <BoutonRond icone="reglages" label="Réglages" />
+            <CoupleAvatars />
+            <RoundButton icone="reglages" label="Réglages" />
           </View>
-          <CarteProfil prenom="Awa" statut="En couple avec Koffi" progression={0.7} />
-          <LigneReglage emoji="✏️">Changer de nom</LigneReglage>
-          <Bouton variante="secondaire">Se déconnecter</Bouton>
-          <QuitterRelation />
+          <ProfileCard prenom="Awa" statut="En couple avec Koffi" progression={0.7} />
+          <SettingRow emoji="✏️">Changer de nom</SettingRow>
+          <Button variante="secondaire">Se déconnecter</Button>
+          <LeaveRelationship />
         </Section>
 
         <Section titre="Listes et données">
-          <DateImportante jour="12" mois="janv." titre="Notre anniversaire" delai="dans 12 jours" couleur="honey" />
-          <DateImportante jour="03" mois="avr." titre="Anniversaire de Koffi" delai="dans 3 mois" couleur="rose" />
-          <Bouton variante="secondaire">+ Ajouter une date</Bouton>
+          <ImportantDate jour="12" mois="janv." titre="Notre anniversaire" delai="dans 12 jours" couleur="honey" />
+          <ImportantDate jour="03" mois="avr." titre="Anniversaire de Koffi" delai="dans 3 mois" couleur="rose" />
+          <Button variante="secondaire">+ Ajouter une date</Button>
           <View style={styles.rangee}>
-            <Statistique valeur="12" label="jours de série" />
-            <Statistique valeur="48" label="cartes jouées" couleur="teal" />
-            <Statistique valeur="68 %" label="pareilles" couleur="rose" />
+            <Stat valeur="12" label="jours de série" />
+            <Stat valeur="48" label="cartes jouées" couleur="teal" />
+            <Stat valeur="68 %" label="pareilles" couleur="rose" />
           </View>
-          <Souvenir sens="recu" titre="Reçu de Koffi" detail="Un dessin · 21:42" />
-          <Souvenir sens="envoye" titre="Envoyé à Koffi" detail="Un dessin · 18:05" />
-          <PackCarte emoji="💬" titre="Entre nous" detail="Vos goûts, vos manies" compteur="4 / 12" />
-          <PackCarte emoji="✈️" titre="Rêves & projets" detail="Demain, à deux" nouveau />
-          <BanniereCarte titre="Koffi t'a envoyé une carte" texte="Ne le laisse pas sans réponse" />
+          <Memory sens="recu" titre="Reçu de Koffi" detail="Un dessin · 21:42" />
+          <Memory sens="envoye" titre="Envoyé à Koffi" detail="Un dessin · 18:05" />
+          <PackCard emoji="💬" titre="Entre nous" detail="Vos goûts, vos manies" compteur="4 / 12" />
+          <PackCard emoji="✈️" titre="Rêves & projets" detail="Demain, à deux" nouveau />
+          <CardBanner titre="Koffi t'a envoyé une carte" texte="Ne le laisse pas sans réponse" />
         </Section>
 
         <Section titre="Dessin et actions">
-          <Dessin onActif={setDessine} />
-          <Bouton icone="coeur">Envoyer à Koffi</Bouton>
+          <Drawing onActif={setDessine} />
+          <Button icone="coeur">Envoyer à Koffi</Button>
         </Section>
 
         <Section titre="Cartes de quiz">
-          <CarteQuiz question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
-          <CarteQuiz etat={quiz === 0 ? 'defaut' : 'choisie'} onChoisir={() => setQuiz(1)} question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
-          <CarteQuiz etat="pareil" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
-          <CarteQuiz etat="pasPareil" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
-          <PileCartes
+          <QuizCard question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
+          <QuizCard etat={quiz === 0 ? 'defaut' : 'choisie'} onChoisir={() => setQuiz(1)} question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
+          <QuizCard etat="pareil" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
+          <QuizCard etat="pasPareil" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />
+          <CardStack
             cartes={[
-              <CarteQuiz key="1" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />,
-              <CarteQuiz key="2" question="Plutôt mer ou montagne pour nos prochaines vacances ?" reponses={['La mer', 'La montagne']} />,
-              <CarteQuiz key="3" question="Un film à la maison ou une soirée dehors ?" reponses={['Film à la maison', 'Soirée dehors']} />,
+              <QuizCard key="1" question="Tu préfères un dîner en tête-à-tête ou une sortie improvisée ?" reponses={['Dîner à deux', 'Sortie improvisée']} />,
+              <QuizCard key="2" question="Plutôt mer ou montagne pour nos prochaines vacances ?" reponses={['La mer', 'La montagne']} />,
+              <QuizCard key="3" question="Un film à la maison ou une soirée dehors ?" reponses={['Film à la maison', 'Soirée dehors']} />,
             ]}
           />
         </Section>

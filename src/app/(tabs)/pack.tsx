@@ -5,10 +5,10 @@ import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, w
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { Icone } from '@/components/icone';
-import { BandeauQuiz, Bouton, CarteQuiz, PileCartes } from '@/components/honey-ui';
+import { Icon } from '@/components/icon';
+import { QuizBanner, Button, QuizCard, CardStack } from '@/components/honey-ui';
 import { PACKS } from '@/quiz';
-import { useEtat } from '@/etat';
+import { useAppState } from '@/state';
 
 type Phase = 'choix' | 'envoyee' | 'resultat';
 
@@ -26,7 +26,7 @@ function Anime({ pareil, children }: { pareil: boolean; children: React.ReactNod
 
 export default function Pack() {
   const { pack: id = 'entre-nous', koffi } = useLocalSearchParams<{ pack?: string; koffi?: string }>();
-  const { amour } = useEtat();
+  const { amour } = useAppState();
   const { theme } = useUnistyles();
   const pack = PACKS.find((p) => p.id === id) ?? PACKS[0];
   const [index, setIndex] = useState(0);
@@ -55,13 +55,13 @@ export default function Pack() {
   const cartes = useMemo(
     () =>
       pack.cartes.slice(index % pack.cartes.length).concat(pack.cartes.slice(0, index % pack.cartes.length)).map((c, k) => (
-        <CarteQuiz
+        <QuizCard
           key={`${index}-${k}`}
           grande
           question={c.question}
           reponses={c.reponses}
           onChoisir={choisir}
-          entete={recue && k === 0 ? <BandeauQuiz titre={`${amour} t’a envoyé cette carte`} texte="Ne le laisse pas en vu" ton="honey" /> : undefined}
+          entete={recue && k === 0 ? <QuizBanner titre={`${amour} t’a envoyé cette carte`} texte="Ne le laisse pas en vu" ton="honey" /> : undefined}
         />
       )),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -73,7 +73,7 @@ export default function Pack() {
     <SafeAreaView edges={['top']} style={styles.ecran}>
       <View style={styles.entete}>
         <Pressable accessibilityRole="button" accessibilityLabel="Retour" onPress={() => router.navigate('/quiz')} style={styles.rond}>
-          <Icone nom="retour" taille={20} couleur={theme.colors.texte} />
+          <Icon nom="retour" taille={20} couleur={theme.colors.texte} />
         </Pressable>
         <View>
           <Text style={styles.titre}>{pack.titre}</Text>
@@ -82,18 +82,18 @@ export default function Pack() {
       </View>
 
       <View style={styles.zone}>
-        {phase === 'choix' && <PileCartes plein cartes={cartes} />}
+        {phase === 'choix' && <CardStack plein cartes={cartes} />}
         {phase === 'envoyee' && <View style={styles.attente} />}
         {phase === 'resultat' && (
           <Anime key={`${index}-${pareil}`} pareil={pareil}>
-            <CarteQuiz
+            <QuizCard
               grande
               etat={pareil ? 'pareil' : 'pasPareil'}
               question={carte.question}
               reponses={carte.reponses}
               choix={choix}
               koffi={reponseAmour}
-              entete={<BandeauQuiz titre={pareil ? 'Pareil !' : 'Pas pareil !'} texte={pareil ? 'Vous avez choisi la même chose' : 'Chacun son choix'} ton={pareil ? 'aqua' : 'honey'} />}
+              entete={<QuizBanner titre={pareil ? 'Pareil !' : 'Pas pareil !'} texte={pareil ? 'Vous avez choisi la même chose' : 'Chacun son choix'} ton={pareil ? 'aqua' : 'honey'} />}
             />
           </Anime>
         )}
@@ -105,7 +105,7 @@ export default function Pack() {
         {phase === 'resultat' && (
           <>
             <Text style={styles.indice}>{pareil ? 'Vous vous connaissez bien.' : 'On en parle ?'}</Text>
-            <Bouton onPress={suivante}>Carte suivante</Bouton>
+            <Button onPress={suivante}>Carte suivante</Button>
           </>
         )}
       </View>
