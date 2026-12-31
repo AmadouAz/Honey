@@ -42,8 +42,8 @@ type CoupleState = LocalFields & {
   dates: ImportantDate[];
   hellos: HelloMessage[];
   update: (p: Partial<LocalFields>) => void;
-  /** Creates (or joins) the couple after sign-in and returns where to go next. */
-  finishSignIn: () => Promise<{ next?: Href; error?: string }>;
+  /** Creates (or joins) the couple after sign-in and returns where to go next. With `createCouple: false` (plain sign-in), an account without a couple is sent to onboarding instead. */
+  finishSignIn: (options?: { createCouple?: boolean }) => Promise<{ next?: Href; error?: string }>;
   addDate: (d: ImportantDate) => Promise<void>;
   removeDate: (id: string) => Promise<void>;
   addHello: (strokes: Stroke[]) => Promise<void>;
@@ -179,12 +179,13 @@ export function StateProvider({ children }: { children: ReactNode }) {
         if (p.since && cid) void supabase.from('couples').update({ since: p.since }).eq('id', cid).then(() => refresh('couple'));
       },
 
-      finishSignIn: async () => {
+      finishSignIn: async ({ createCouple = true } = {}) => {
         // Read the session now: `me` is stale right after signInWithIdToken (React has not re-rendered yet).
         const uid = (await supabase.auth.getSession()).data.session?.user.id;
         if (!uid) return { error: 'Session introuvable, réessaie.' };
         const { data: member, error: lookup } = await supabase.from('couple_members').select('couple_id').eq('user_id', uid).maybeSingle();
         if (lookup) return { error: lookup.message };
+        if (!member && !createCouple) return { next: '/first-name' };
         if (!member) {
           const { error } = local.joinCode ? await supabase.rpc('join_couple', { p_code: local.joinCode }) : await supabase.rpc('create_couple', { p_since: local.since });
           if (error) return { error: friendly(error.message) };

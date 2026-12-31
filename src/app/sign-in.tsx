@@ -6,7 +6,7 @@ import { useSignIn } from '@/components/sign-in-buttons';
 
 /** Sign-in for people who already have an account (no onboarding steps). */
 export default function SignIn() {
-  const { buttons, error } = useSignIn();
+  const { buttons, error } = useSignIn({ createCouple: false });
   return (
     <Page
       center

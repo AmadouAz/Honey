@@ -7,14 +7,14 @@ import { AppleLogo, Button, GoogleLogo } from '@/components/honey-ui';
 import { useAppState } from '@/state';
 
 /** Apple and Google sign-in buttons (Apple first on iOS), plus the shared busy/error state. */
-export function useSignIn() {
+export function useSignIn({ createCouple }: { createCouple: boolean }) {
   const { finishSignIn } = useAppState();
   const { signInWithGoogle, signInWithApple } = useAuth();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
   const finish = async () => {
-    const { next, error: failure } = await finishSignIn();
+    const { next, error: failure } = await finishSignIn({ createCouple });
     if (next) router.replace(next);
     return failure;
   };

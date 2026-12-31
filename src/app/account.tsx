@@ -10,7 +10,7 @@ import { useAppState } from '@/state';
 export default function Account() {
   const { love, joinCode } = useAppState();
   const { session } = useAuth();
-  const { buttons, busy, error, setError, run, finish } = useSignIn();
+  const { buttons, busy, error, setError, run, finish } = useSignIn({ createCouple: true });
 
   return (
     <Page
