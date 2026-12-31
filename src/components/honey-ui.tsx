@@ -8,7 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { Icon, type IconName } from '@/components/icon';
-import type { Stroke } from '@/state';
+import { useAppState, type Stroke } from '@/state';
 
 const useColors = () => useUnistyles().theme.colors;
 
@@ -173,7 +173,7 @@ export function Tag({ children, type = 'honey' }: { children: string; type?: 'ho
 
 /* ---------- Cards ---------- */
 
-export function Avatar({ letter, color, size = 40 }: { letter?: string; color: 'honey' | 'aqua'; size?: number }) {
+export function Avatar({ letter, color, size = 40, photo }: { letter?: string; color: 'honey' | 'aqua'; size?: number; photo?: string }) {
   const c = useColors();
   const honey = color === 'honey';
   return (
@@ -182,7 +182,9 @@ export function Avatar({ letter, color, size = 40 }: { letter?: string; color: '
         styles.avatar,
         { width: size, height: size, borderRadius: size / 2, backgroundColor: honey ? '#FFE3A3' : '#DDF1EE' },
       ]}>
-      {letter ? (
+      {photo ? (
+        <Image source={{ uri: photo }} style={{ width: size, height: size }} />
+      ) : letter ? (
         <Text style={[styles.avatarLetter, { fontSize: size * 0.4, color: honey ? c.brown : c.teal }]}>{letter}</Text>
       ) : (
         <Icon name="profile" size={size * 0.55} color={honey ? '#4A3608' : c.teal} />
@@ -192,11 +194,12 @@ export function Avatar({ letter, color, size = 40 }: { letter?: string; color: '
 }
 
 export function CoupleAvatars({ size = 40, letters = true }: { size?: number; letters?: boolean }) {
+  const { firstName, love, photo } = useAppState();
   return (
     <View style={styles.avatars}>
-      <Avatar size={size} color="honey" letter={letters ? 'A' : undefined} />
+      <Avatar size={size} color="honey" photo={photo} letter={letters ? firstName[0]?.toUpperCase() : undefined} />
       <View style={{ marginLeft: -size * 0.25 }}>
-        <Avatar size={size} color="aqua" letter={letters ? 'K' : undefined} />
+        <Avatar size={size} color="aqua" letter={letters ? love[0]?.toUpperCase() : undefined} />
       </View>
     </View>
   );
@@ -230,10 +233,10 @@ function Float({ delay = 0, amplitude = 5, duration = 2200, style, children }: {
   return <Animated.View style={[style, animated]}>{children}</Animated.View>;
 }
 
-function Bubble({ background, color, style, delay }: { background: string; color: string; style: object; delay: number }) {
+function Bubble({ background, color, style, delay, photo }: { background: string; color: string; style: object; delay: number; photo?: string }) {
   return (
     <Float delay={delay} amplitude={6} style={[styles.bubble, { backgroundColor: background }, style]}>
-      <Icon name="profile" size={40} color={color} />
+      {photo ? <Image source={{ uri: photo }} style={{ width: 86, height: 86, borderRadius: 43 }} /> : <Icon name="profile" size={40} color={color} />}
     </Float>
   );
 }
@@ -242,12 +245,13 @@ export function CoupleCard({ background = 'warm', title = 'Toi & Koffi' }: { bac
   const { theme, rt } = useUnistyles();
   const c = theme.colors;
   const backgrounds = rt.colorScheme === 'light' ? LIGHT_BACKGROUNDS : DARK_BACKGROUNDS;
+  const { photo } = useAppState();
   return (
     <View style={styles.couple}>
       <Image source={backgrounds[background]} contentFit="cover" style={StyleSheet.absoluteFill} />
       <Text style={styles.coupleTitle}>{title}</Text>
       <View style={styles.coupleGroup}>
-        <Bubble background="#FFE7B8" color="#7A4E00" delay={0} style={{ left: 0, top: 25 }} />
+        <Bubble background="#FFE7B8" color="#7A4E00" delay={0} photo={photo} style={{ left: 0, top: 25 }} />
         <Bubble background="#DDF3EF" color="#0B5563" delay={700} style={{ left: 58, top: 28 }} />
         <Float delay={300} amplitude={4} style={{ position: 'absolute', left: 53, top: 0 }}>
           <Icon name="heart" size={30} color={c.rose} />
@@ -837,7 +841,7 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.card,
   },
   cardTitle: { fontFamily: theme.fonts.boldText, fontSize: 16, color: theme.colors.text },
-  avatar: { alignItems: 'center', justifyContent: 'center' },
+  avatar: { alignItems: 'center', overflow: 'hidden', justifyContent: 'center' },
   avatarLetter: { fontFamily: theme.fonts.title },
   avatars: { flexDirection: 'row', alignItems: 'center' },
   couple: {

@@ -7,17 +7,16 @@ import { useAppState } from '@/state';
 
 export default function Photo() {
   const { love } = useAppState();
-  const choice = usePhotoPicker();
-  const nextStep = (ok: boolean) => ok && router.push('/invite');
+  const choice = usePhotoPicker('/invite');
   return (
     <Page
       center
       footer={
         <>
-          <Button icon="camera" onPress={async () => nextStep(await choice.take())}>
+          <Button icon="camera" onPress={choice.take}>
             Prendre une photo
           </Button>
-          <Button variant="secondary" icon="gallery" onPress={async () => nextStep(await choice.gallery())}>
+          <Button variant="secondary" icon="gallery" onPress={choice.gallery}>
             Choisir dans la galerie
           </Button>
           <TextLink onPress={() => router.push('/invite')}>Plus tard</TextLink>
