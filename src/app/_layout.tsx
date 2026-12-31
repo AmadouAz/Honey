@@ -11,41 +11,41 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { EtatProvider } from '@/etat';
+import { StateProvider } from '@/state';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const { theme, rt } = useUnistyles();
-  const [polices] = useFonts({
+  const [fontsLoaded] = useFonts({
     Fredoka_600SemiBold,
     AtkinsonHyperlegibleNext_400Regular,
     AtkinsonHyperlegibleNext_700Bold,
   });
 
   useEffect(() => {
-    // Raccourci du menu développeur (secouer le téléphone) vers l'écran de tous les composants.
+    // Developer menu shortcut (shake the phone) to the all-components screen.
     registerDevMenuItems([
       { name: 'Design system', callback: () => router.push('/design-system') },
-      { name: 'Aperçu : notification coucou', callback: () => router.push('/apercu?type=coucou') },
-      { name: 'Aperçu : notification date', callback: () => router.push('/apercu?type=date') },
-      { name: 'Écran : pas de réseau', callback: () => router.push('/hors-ligne') },
+      { name: 'Aperçu : notification coucou', callback: () => router.push('/preview?type=coucou') },
+      { name: 'Aperçu : notification date', callback: () => router.push('/preview?type=date') },
+      { name: 'Écran : pas de réseau', callback: () => router.push('/offline') },
     ]);
   }, []);
 
   useEffect(() => {
-    if (polices) SplashScreen.hideAsync();
-  }, [polices]);
+    if (fontsLoaded) SplashScreen.hideAsync();
+  }, [fontsLoaded]);
 
-  if (!polices) return null;
+  if (!fontsLoaded) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <ThemeProvider value={rt.colorScheme === 'light' ? DefaultTheme : DarkTheme}>
       <StatusBar style="auto" />
-      <EtatProvider>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.ecran } }} />
-      </EtatProvider>
+      <StateProvider>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.screen } }} />
+      </StateProvider>
     </ThemeProvider>
     </GestureHandlerRootView>
   );

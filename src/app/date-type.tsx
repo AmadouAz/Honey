@@ -2,27 +2,27 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton, Pastille } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { TYPES_DATE, useEtat } from '@/etat';
+import { Button, Badge } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { DATE_TYPES, useAppState } from '@/state';
 
 export default function DateType() {
-  const { brouillon, maj } = useEtat();
-  const type = brouillon.type ?? 'anniversaire';
-  const choisir = (t: (typeof TYPES_DATE)[number]) => maj({ brouillon: { ...brouillon, type: t.id, emoji: t.emoji, nom: brouillon.nom ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.nom) } });
+  const { draft, uppercase } = useAppState();
+  const type = draft.type ?? 'anniversaire';
+  const choose = (t: (typeof DATE_TYPES)[number]) => uppercase({ draft: { ...draft, type: t.id, emoji: t.emoji, name: draft.name ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.name) } });
   return (
-    <Page etape={[1, 3]} pied={<Bouton onPress={() => router.push('/date-nom')}>Continuer</Bouton>}>
+    <Page step={[1, 3]} footer={<Button onPress={() => router.push('/date-name')}>Continuer</Button>}>
       <H1>Quel type de date ?</H1>
-      <Corps>Choisis ce que vous voulez fêter.</Corps>
-      <View style={styles.pastilles}>
-        {TYPES_DATE.map((t) => (
-          <Pastille key={t.id} choisi={type === t.id} onPress={() => choisir(t)}>
-            {`${t.emoji} ${t.nom}`}
-          </Pastille>
+      <Body>Choisis ce que vous voulez fêter.</Body>
+      <View style={styles.badges}>
+        {DATE_TYPES.map((t) => (
+          <Badge key={t.id} chosen={type === t.id} onPress={() => choose(t)}>
+            {`${t.emoji} ${t.name}`}
+          </Badge>
         ))}
       </View>
     </Page>
   );
 }
 
-const styles = StyleSheet.create(() => ({ pastilles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 } }));
+const styles = StyleSheet.create(() => ({ badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 } }));

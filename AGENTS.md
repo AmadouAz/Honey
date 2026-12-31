@@ -87,3 +87,8 @@ Never include secrets or personal data. Show the user the message and get their 
 - Write every commit message in English, on a single line.
 - Start with a type prefix: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `style:` or `test:`.
 - Example: `feat: add welcome screen background photo`
+
+## Naming
+
+- Name every page (route file under `src/app/`), component, hook and module file in English (kebab-case files, PascalCase components).
+- On-screen text stays in French.

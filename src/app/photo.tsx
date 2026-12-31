@@ -1,31 +1,31 @@
 import { router } from 'expo-router';
 
-import { AvatarPhoto, useChoixPhoto } from '@/components/photo';
-import { Bouton, Lien } from '@/components/honey-ui';
-import { Corps, H1, Page } from '@/components/page';
-import { useEtat } from '@/etat';
+import { AvatarPhoto, usePhotoPicker } from '@/components/photo';
+import { Button, TextLink } from '@/components/honey-ui';
+import { Body, H1, Page } from '@/components/page';
+import { useAppState } from '@/state';
 
 export default function Photo() {
-  const { amour } = useEtat();
-  const choix = useChoixPhoto();
-  const suite = (ok: boolean) => ok && router.push('/inviter');
+  const { love } = useAppState();
+  const choice = usePhotoPicker();
+  const nextStep = (ok: boolean) => ok && router.push('/invite');
   return (
     <Page
-      centre
-      pied={
+      center
+      footer={
         <>
-          <Bouton icone="camera" onPress={async () => suite(await choix.prendre())}>
+          <Button icon="camera" onPress={async () => nextStep(await choice.take())}>
             Prendre une photo
-          </Bouton>
-          <Bouton variante="secondaire" icone="galerie" onPress={async () => suite(await choix.galerie())}>
+          </Button>
+          <Button variant="secondary" icon="gallery" onPress={async () => nextStep(await choice.gallery())}>
             Choisir dans la galerie
-          </Bouton>
-          <Lien onPress={() => router.push('/inviter')}>Plus tard</Lien>
+          </Button>
+          <TextLink onPress={() => router.push('/invite')}>Plus tard</TextLink>
         </>
       }>
       <AvatarPhoto />
-      <H1 centre>Ajoute ta photo</H1>
-      <Corps centre>{amour} la verra sur votre accueil. Tu peux la changer plus tard.</Corps>
+      <H1 center>Ajoute ta photo</H1>
+      <Body center>{love} la verra sur votre accueil. Tu peux la changer plus tard.</Body>
     </Page>
   );
 }
