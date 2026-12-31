@@ -1,23 +1,18 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform } from 'react-native';
 
 import { appleSignInEnabled, useAuth, type SignInResult } from '@/auth';
 import { AppleLogo, Button, GoogleLogo } from '@/components/honey-ui';
-import { useAppState } from '@/state';
+import { useFlow } from '@/flow';
 
 /** Apple and Google sign-in buttons (Apple first on iOS), plus the shared busy/error state. */
 export function useSignIn({ createCouple }: { createCouple: boolean }) {
-  const { finishSignIn } = useAppState();
+  const flow = useFlow();
   const { signInWithGoogle, signInWithApple } = useAuth();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
-  const finish = async () => {
-    const { next, error: failure } = await finishSignIn({ createCouple });
-    if (next) router.replace(next);
-    return failure;
-  };
+  const finish = () => flow.send({ type: 'FINISH', createCouple });
   const run = async (task: () => Promise<SignInResult | undefined>) => {
     setBusy(true);
     setError(undefined);
@@ -28,7 +23,7 @@ export function useSignIn({ createCouple }: { createCouple: boolean }) {
   const withProvider = (signIn: () => Promise<SignInResult>) =>
     run(async () => {
       const result = await signIn();
-      if (result.status === 'signedIn') setError(await finish());
+      if (result.status === 'signedIn') finish();
       return result;
     });
 
@@ -38,5 +33,5 @@ export function useSignIn({ createCouple }: { createCouple: boolean }) {
   );
   const buttons = Platform.OS === 'ios' ? [apple, google] : [google, apple];
 
-  return { buttons, busy, error, setError, run, finish };
+  return { buttons, busy: busy || flow.busy, error: error ?? flow.error, setError, run, finish };
 }

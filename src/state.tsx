@@ -33,10 +33,14 @@ type LocalFields = {
   draft: Partial<ImportantDate>;
 };
 
+export type OnboardingStep = 'creator' | 'joiner' | 'done';
+
 type CoupleState = LocalFields & {
   /** false while the profile and couple are loading for a signed-in user */
   ready: boolean;
   inCouple: boolean;
+  /** where the sign-up flow stands (creator or joiner while onboarding, done afterwards) */
+  onboardingStep?: OnboardingStep;
   /** both partners are in the couple */
   linked: boolean;
   dates: ImportantDate[];
@@ -82,9 +86,9 @@ export function StateProvider({ children }: { children: ReactNode }) {
     queryKey: ['profile', me],
     enabled: !!me,
     queryFn: async () => {
-      const { data, error } = await supabase.from('profiles').select('first_name, photo_path, partner_name').eq('id', me!).single();
+      const { data, error } = await supabase.from('profiles').select('first_name, photo_path, partner_name, onboarding_step').eq('id', me!).single();
       if (error) throw error;
-      return data as { first_name: string; photo_path: string | null; partner_name: string | null };
+      return data as { first_name: string; photo_path: string | null; partner_name: string | null; onboarding_step: OnboardingStep };
     },
   });
 
@@ -166,6 +170,7 @@ export function StateProvider({ children }: { children: ReactNode }) {
       photo: local.photo ?? photoUrl.data ?? undefined,
       ready: !me || (!profile.isLoading && !couple.isLoading),
       inCouple: !!couple.data,
+      onboardingStep: profile.data?.onboarding_step,
       linked: !!couple.data?.partnerId,
       dates: dates.data ?? [],
       hellos: hellos.data ?? [],
@@ -189,12 +194,13 @@ export function StateProvider({ children }: { children: ReactNode }) {
         if (!member) {
           const { error } = local.joinCode ? await supabase.rpc('join_couple', { p_code: local.joinCode }) : await supabase.rpc('create_couple', { p_since: local.since });
           if (error) return { error: friendly(error.message) };
-          const changes = { ...(local.firstName.trim() && { first_name: local.firstName.trim() }), ...(local.love.trim() && { partner_name: local.love.trim() }) };
-          if (Object.keys(changes).length) await supabase.from('profiles').update(changes).eq('id', uid);
+          const changes = { onboarding_step: local.joinCode ? 'joiner' : 'creator', ...(local.firstName.trim() && { first_name: local.firstName.trim() }), ...(local.love.trim() && { partner_name: local.love.trim() }) };
+          await supabase.from('profiles').update(changes).eq('id', uid);
         }
         await queryClient.refetchQueries({ queryKey: ['profile'] });
         await queryClient.refetchQueries({ queryKey: ['couple'] });
-        return { next: member ? '/home' : local.joinCode ? '/connected' : '/photo' };
+        const step = (await supabase.from('profiles').select('onboarding_step').eq('id', uid).single()).data?.onboarding_step as OnboardingStep | undefined;
+        return { next: step === 'joiner' ? '/connected' : step === 'creator' ? '/photo' : '/home' };
       },
 
       addDate: async (d) => {

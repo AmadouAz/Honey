@@ -1,19 +1,20 @@
-import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { Icon } from '@/components/icon';
 import { Button } from '@/components/honey-ui';
+import { useFlow } from '@/flow';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { askForNotifications } from '@/notifications';
 import { useAppState } from '@/state';
 
 export default function Notifications() {
   const { love } = useAppState();
+  const { send } = useFlow();
   const { theme } = useUnistyles();
   const allow = async () => {
     await askForNotifications();
-    router.replace('/home');
+    send({ type: 'DONE' });
   };
   return (
     <Page back={false} center footer={<Button onPress={allow}>Oui, me prévenir</Button>}>

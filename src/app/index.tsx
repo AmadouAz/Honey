@@ -3,14 +3,13 @@ import { Redirect, router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useAuth } from '@/auth';
 import { Button } from '@/components/honey-ui';
-import { useAppState } from '@/state';
+import { ENTRY, useFlow } from '@/flow';
 
 export default function Welcome() {
-  const { session } = useAuth();
-  const { ready, inCouple } = useAppState();
-  if (session) return ready ? <Redirect href={inCouple ? '/home' : '/first-name'} /> : null;
+  const { sequence } = useFlow();
+  if (sequence === 'booting') return null;
+  if (sequence !== 'signedOut') return <Redirect href={ENTRY[sequence]} />;
   return (
     <View style={styles.screen}>
       <Image source={require('../../assets/images/welcome-couple.jpg')} contentFit="cover" accessibilityLabel="Un couple enlacé en contre-jour" style={styles.photo} />
