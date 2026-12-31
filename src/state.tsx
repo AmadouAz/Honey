@@ -1,4 +1,10 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import type { Href } from 'expo-router';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Alert } from 'react-native';
+
+import { useAuth } from '@/auth';
+import { supabase } from '@/supabase';
 
 export type Stroke = { d: string; color: number; thickness: number };
 export type DateKind = { id: string; emoji: string; name: string };
@@ -15,65 +21,217 @@ export const DATE_TYPES: DateKind[] = [
   { id: 'autre', emoji: '✨', name: 'Autre' },
 ];
 
-const isoDay = (offset: number) => new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10);
-
-type AppState = {
+type LocalFields = {
   firstName: string;
   love: string;
   since: string; // YYYY-MM-DD
   answer: string;
-  linked: boolean;
   photo?: string;
-  dates: ImportantDate[];
-  hellos: HelloMessage[];
+  /** invitation code typed by the partner who joins */
+  joinCode: string;
   /** date being created or edited */
   draft: Partial<ImportantDate>;
-  update: (p: Partial<Omit<AppState, 'update' | 'addDate' | 'removeDate' | 'addHello'>>) => void;
-  addDate: (d: ImportantDate) => void;
-  removeDate: (id: string) => void;
-  addHello: (c: HelloMessage) => void;
 };
 
-const StateContext = createContext<AppState | null>(null);
+type CoupleState = LocalFields & {
+  /** false while the profile and couple are loading for a signed-in user */
+  ready: boolean;
+  inCouple: boolean;
+  /** both partners are in the couple */
+  linked: boolean;
+  dates: ImportantDate[];
+  hellos: HelloMessage[];
+  update: (p: Partial<LocalFields>) => void;
+  /** Creates (or joins) the couple after sign-in and returns where to go next. */
+  finishSignIn: () => Promise<{ next?: Href; error?: string }>;
+  addDate: (d: ImportantDate) => Promise<void>;
+  removeDate: (id: string) => Promise<void>;
+  addHello: (strokes: Stroke[]) => Promise<void>;
+  leaveCouple: () => Promise<void>;
+};
 
-// Demo data: to be replaced by the server.
+const StateContext = createContext<CoupleState | null>(null);
+
+const today = () => new Date().toISOString().slice(0, 10);
+const pad = (n: number) => String(n).padStart(2, '0');
+const failure = (e: { message: string }) => Alert.alert('Une erreur est survenue', e.message);
+const friendly = (message: string) =>
+  ({
+    'invalid code': 'Ce code est invalide ou a expiré.',
+    'too many attempts': 'Trop d’essais. Réessaie dans une heure.',
+    'couple is full': 'Ce couple est déjà complet.',
+  })[message] ?? message;
+
+function toHello(row: { id: string; sender_id: string; strokes: Stroke[] | null; created_at: string }, me?: string): HelloMessage {
+  const at = new Date(row.created_at);
+  const startOfDay = (d: Date) => new Date(d).setHours(0, 0, 0, 0);
+  const ago = Math.round((startOfDay(new Date()) - startOfDay(at)) / 864e5);
+  const long = at.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dayName = ago === 0 ? 'Aujourd’hui' : ago === 1 ? 'Hier' : long.charAt(0).toUpperCase() + long.slice(1);
+  const hour = `${pad(at.getHours())}:${pad(at.getMinutes())}`;
+  return { id: row.id, direction: row.sender_id === me ? 'sent' : 'received', dayName, hour, when: `${dayName} · ${hour}`, strokes: row.strokes ?? undefined };
+}
+
 export function StateProvider({ children }: { children: ReactNode }) {
-  const [appState, setAppState] = useState({
-    firstName: 'Awa',
-    love: 'Koffi',
-    since: isoDay(-412),
-    answer: '',
-    linked: true,
-    photo: undefined as string | undefined,
-    dates: [
-      { id: '1', type: 'anniversaire', emoji: '🎂', name: 'Notre anniversaire', date: isoDay(12), everyYear: true, reminder: true },
-      { id: '2', type: 'anniversaire', emoji: '🎂', name: 'Anniversaire de Koffi', date: isoDay(92), everyYear: true, reminder: false },
-    ] as ImportantDate[],
-    hellos: [
-      { id: 'a', direction: 'received', dayName: 'Aujourd’hui', hour: '21:42', when: 'Aujourd’hui · 21:42' },
-      { id: 'b', direction: 'sent', dayName: 'Aujourd’hui', hour: '18:05', when: 'Aujourd’hui · 18:05' },
-      { id: 'c', direction: 'sent', dayName: 'Hier', hour: '22:10', when: 'Hier · 22:10' },
-      { id: 'd', direction: 'received', dayName: 'Dimanche 21 décembre', hour: '09:12', when: 'Dimanche 21 décembre · 09:12' },
-    ] as HelloMessage[],
-    draft: {} as Partial<ImportantDate>,
+  const { session } = useAuth();
+  const me = session?.user.id;
+  const queryClient = useQueryClient();
+  const [local, setLocal] = useState<LocalFields>({ firstName: '', love: '', since: today(), answer: '', photo: undefined, joinCode: '', draft: {} });
+
+  const profile = useQuery({
+    queryKey: ['profile', me],
+    enabled: !!me,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('profiles').select('first_name, photo_path, partner_name').eq('id', me!).single();
+      if (error) throw error;
+      return data as { first_name: string; photo_path: string | null; partner_name: string | null };
+    },
   });
-  const value = useMemo<AppState>(
-    () => ({
-      ...appState,
-      update: (p) => setAppState((e) => ({ ...e, ...p })),
-      addDate: (d) => setAppState((e) => ({ ...e, dates: [...e.dates.filter((x) => x.id !== d.id), d], draft: {} })),
-      removeDate: (id) => setAppState((e) => ({ ...e, dates: e.dates.filter((x) => x.id !== id), draft: {} })),
-      addHello: (c) => setAppState((e) => ({ ...e, hellos: [c, ...e.hellos] })),
-    }),
-    [appState],
-  );
+
+  const couple = useQuery({
+    queryKey: ['couple', me],
+    enabled: !!me,
+    queryFn: async () => {
+      const { data: members, error } = await supabase.from('couple_members').select('couple_id, user_id');
+      if (error) throw error;
+      const mine = members.find((m) => m.user_id === me);
+      if (!mine) return null;
+      const partnerId = members.find((m) => m.user_id !== me)?.user_id as string | undefined;
+      const [{ data: row }, { data: partner }] = await Promise.all([
+        supabase.from('couples').select('since').eq('id', mine.couple_id).single(),
+        partnerId ? supabase.from('profiles').select('first_name').eq('id', partnerId).single() : Promise.resolve({ data: null }),
+      ]);
+      return { id: mine.couple_id as string, since: (row?.since as string | null) ?? undefined, partnerId, partnerName: (partner?.first_name as string | undefined) || undefined };
+    },
+  });
+  const cid = couple.data?.id;
+
+  const dates = useQuery({
+    queryKey: ['dates', cid],
+    enabled: !!cid,
+    queryFn: async (): Promise<ImportantDate[]> => {
+      const { data, error } = await supabase.from('important_dates').select('id, type, emoji, name, date, every_year, reminder').order('created_at');
+      if (error) throw error;
+      return data.map((d) => ({ id: d.id, type: d.type, emoji: d.emoji, name: d.name, date: d.date, everyYear: d.every_year, reminder: d.reminder }));
+    },
+  });
+
+  const hellos = useQuery({
+    queryKey: ['hellos', cid],
+    enabled: !!cid,
+    queryFn: async (): Promise<HelloMessage[]> => {
+      const { data, error } = await supabase.from('hellos').select('id, sender_id, strokes, created_at').order('created_at', { ascending: false });
+      if (error) throw error;
+      return data.map((r) => toHello(r, me));
+    },
+  });
+
+  const photoPath = profile.data?.photo_path;
+  const photoUrl = useQuery({
+    queryKey: ['photo', photoPath],
+    enabled: !!photoPath,
+    staleTime: 50 * 60_000,
+    queryFn: async () => (await supabase.storage.from('photos').createSignedUrl(photoPath!, 3600)).data?.signedUrl ?? null,
+  });
+
+  // Live updates: the partner's hellos and date changes show up without a refresh.
+  useEffect(() => {
+    if (!cid) return;
+    const channel = supabase
+      .channel(`couple-${cid}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'hellos', filter: `couple_id=eq.${cid}` }, () => queryClient.invalidateQueries({ queryKey: ['hellos', cid] }))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'important_dates', filter: `couple_id=eq.${cid}` }, () => queryClient.invalidateQueries({ queryKey: ['dates', cid] }))
+      .subscribe();
+    return () => void supabase.removeChannel(channel);
+  }, [cid, queryClient]);
+
+  const value = useMemo<CoupleState>(() => {
+    const refresh = (...keys: string[]) => Promise.all(keys.map((k) => queryClient.invalidateQueries({ queryKey: [k] })));
+
+    const uploadPhoto = async (uri: string) => {
+      if (!me) return;
+      const path = `${me}/avatar.jpg`;
+      const body = await (await fetch(uri)).arrayBuffer();
+      const up = await supabase.storage.from('photos').upload(path, body, { contentType: 'image/jpeg', upsert: true });
+      if (up.error) return failure(up.error);
+      await supabase.from('profiles').update({ photo_path: path }).eq('id', me);
+      await refresh('profile');
+    };
+
+    return {
+      ...local,
+      firstName: profile.data?.first_name || local.firstName,
+      love: couple.data?.partnerName || profile.data?.partner_name || local.love,
+      since: couple.data?.since || local.since,
+      photo: local.photo ?? photoUrl.data ?? undefined,
+      ready: !me || (!profile.isLoading && !couple.isLoading),
+      inCouple: !!couple.data,
+      linked: !!couple.data?.partnerId,
+      dates: dates.data ?? [],
+      hellos: hellos.data ?? [],
+
+      update: (p) => {
+        setLocal((l) => ({ ...l, ...p }));
+        if (!me) return;
+        if (p.photo) void uploadPhoto(p.photo);
+        const profileChanges = { ...(p.firstName !== undefined && { first_name: p.firstName }), ...(p.love !== undefined && { partner_name: p.love }) };
+        if (Object.keys(profileChanges).length) void supabase.from('profiles').update(profileChanges).eq('id', me).then(() => refresh('profile'));
+        if (p.since && cid) void supabase.from('couples').update({ since: p.since }).eq('id', cid).then(() => refresh('couple'));
+      },
+
+      finishSignIn: async () => {
+        if (!me) return { error: 'Session introuvable, réessaie.' };
+        const { data: member, error: lookup } = await supabase.from('couple_members').select('couple_id').eq('user_id', me).maybeSingle();
+        if (lookup) return { error: lookup.message };
+        if (!member) {
+          const { error } = local.joinCode ? await supabase.rpc('join_couple', { p_code: local.joinCode }) : await supabase.rpc('create_couple', { p_since: local.since });
+          if (error) return { error: friendly(error.message) };
+          const changes = { ...(local.firstName.trim() && { first_name: local.firstName.trim() }), ...(local.love.trim() && { partner_name: local.love.trim() }) };
+          if (Object.keys(changes).length) await supabase.from('profiles').update(changes).eq('id', me);
+        }
+        await queryClient.refetchQueries({ queryKey: ['profile'] });
+        await queryClient.refetchQueries({ queryKey: ['couple'] });
+        return { next: member ? '/home' : local.joinCode ? '/connected' : '/photo' };
+      },
+
+      addDate: async (d) => {
+        if (!cid) return;
+        const row = { type: d.type, emoji: d.emoji, name: d.name, date: d.date, every_year: d.everyYear, reminder: d.reminder };
+        const exists = (dates.data ?? []).some((x) => x.id === d.id);
+        const { error } = exists ? await supabase.from('important_dates').update(row).eq('id', d.id) : await supabase.from('important_dates').insert({ ...row, couple_id: cid });
+        if (error) failure(error);
+        setLocal((l) => ({ ...l, draft: {} }));
+        await refresh('dates');
+      },
+      removeDate: async (id) => {
+        const { error } = await supabase.from('important_dates').delete().eq('id', id);
+        if (error) failure(error);
+        setLocal((l) => ({ ...l, draft: {} }));
+        await refresh('dates');
+      },
+      addHello: async (strokes) => {
+        if (!cid) return;
+        const { error } = await supabase.from('hellos').insert({ couple_id: cid, strokes });
+        if (error) failure(error);
+        await refresh('hellos');
+      },
+      leaveCouple: async () => {
+        const { error } = await supabase.rpc('leave_couple');
+        if (error) return failure(error);
+        queryClient.removeQueries({ queryKey: ['dates'] });
+        queryClient.removeQueries({ queryKey: ['hellos'] });
+        await refresh('couple');
+      },
+    };
+  }, [local, profile, couple, dates, hellos, photoUrl, me, cid, queryClient]);
+
   return <StateContext.Provider value={value}>{children}</StateContext.Provider>;
 }
 
 export function useAppState() {
-  const e = useContext(StateContext);
-  if (!e) throw new Error('useAppState must be used inside StateProvider');
-  return e;
+  const state = useContext(StateContext);
+  if (!state) throw new Error('useAppState must be used inside StateProvider');
+  return state;
 }
 
 /** Days between today and a YYYY-MM-DD date (negative if in the past). */

@@ -6,7 +6,7 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function Leave() {
-  const { love } = useAppState();
+  const { love, leaveCouple } = useAppState();
   const { theme } = useUnistyles();
   return (
     <Page
@@ -14,7 +14,10 @@ export default function Leave() {
       footer={
         <>
           <Button onPress={() => router.back()}>💛 Rester ensemble</Button>
-          <Button variant="secondary" color={theme.colors.rose} onPress={() => router.replace('/settings-end')}>
+          <Button variant="secondary" color={theme.colors.rose} onPress={async () => {
+              await leaveCouple();
+              router.replace('/settings-end');
+            }}>
             Oui, quitter la relation
           </Button>
         </>

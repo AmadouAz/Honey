@@ -5,11 +5,8 @@ import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function InvitationSent() {
-  const { love, update } = useAppState();
-  const end = () => {
-    update({ linked: false });
-    router.replace('/home');
-  };
+  const { love } = useAppState();
+  const end = () => router.replace('/home');
   return (
     <Page
       back={false}
