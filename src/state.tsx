@@ -180,14 +180,16 @@ export function StateProvider({ children }: { children: ReactNode }) {
       },
 
       finishSignIn: async () => {
-        if (!me) return { error: 'Session introuvable, réessaie.' };
-        const { data: member, error: lookup } = await supabase.from('couple_members').select('couple_id').eq('user_id', me).maybeSingle();
+        // Read the session now: `me` is stale right after signInWithIdToken (React has not re-rendered yet).
+        const uid = (await supabase.auth.getSession()).data.session?.user.id;
+        if (!uid) return { error: 'Session introuvable, réessaie.' };
+        const { data: member, error: lookup } = await supabase.from('couple_members').select('couple_id').eq('user_id', uid).maybeSingle();
         if (lookup) return { error: lookup.message };
         if (!member) {
           const { error } = local.joinCode ? await supabase.rpc('join_couple', { p_code: local.joinCode }) : await supabase.rpc('create_couple', { p_since: local.since });
           if (error) return { error: friendly(error.message) };
           const changes = { ...(local.firstName.trim() && { first_name: local.firstName.trim() }), ...(local.love.trim() && { partner_name: local.love.trim() }) };
-          if (Object.keys(changes).length) await supabase.from('profiles').update(changes).eq('id', me);
+          if (Object.keys(changes).length) await supabase.from('profiles').update(changes).eq('id', uid);
         }
         await queryClient.refetchQueries({ queryKey: ['profile'] });
         await queryClient.refetchQueries({ queryKey: ['couple'] });

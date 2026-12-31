@@ -1,7 +1,7 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text } from 'react-native';
+import { Platform, Text } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { appleSignInEnabled, useAuth, type SignInResult } from '@/auth';
@@ -35,6 +35,18 @@ export default function Account() {
       return result;
     });
 
+  const google = <Button key="google" inactive={busy} onPress={() => withProvider(signInWithGoogle)}>Se connecter avec Google</Button>;
+  const apple = appleSignInEnabled && (
+    <AppleAuthentication.AppleAuthenticationButton
+      key="apple"
+      buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+      buttonStyle={rt.colorScheme === 'dark' ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+      cornerRadius={18}
+      style={styles.apple}
+      onPress={() => withProvider(signInWithApple)}
+    />
+  );
+
   return (
     <Page
       step={[3, 3]}
@@ -45,16 +57,7 @@ export default function Account() {
             <Button inactive={busy} onPress={() => run(async () => void setError(await finish()))}>Continuer</Button>
           ) : (
             <>
-              <Button inactive={busy} onPress={() => withProvider(signInWithGoogle)}>Continuer avec Google</Button>
-              {appleSignInEnabled && (
-                <AppleAuthentication.AppleAuthenticationButton
-                  buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-                  buttonStyle={rt.colorScheme === 'dark' ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-                  cornerRadius={18}
-                  style={styles.apple}
-                  onPress={() => withProvider(signInWithApple)}
-                />
-              )}
+              {Platform.OS === 'ios' ? [apple, google] : [google, apple]}
             </>
           )}
           {!!error && <Text style={styles.error}>{error}</Text>}
