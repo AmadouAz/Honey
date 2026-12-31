@@ -5,7 +5,7 @@ import { Platform, Text } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { appleSignInEnabled, useAuth, type SignInResult } from '@/auth';
-import { Button } from '@/components/honey-ui';
+import { Button, GoogleLogo } from '@/components/honey-ui';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
@@ -35,7 +35,7 @@ export default function Account() {
       return result;
     });
 
-  const google = <Button key="google" inactive={busy} onPress={() => withProvider(signInWithGoogle)}>Se connecter avec Google</Button>;
+  const google = <Button key="google" variant="secondary" leading={<GoogleLogo />} inactive={busy} onPress={() => withProvider(signInWithGoogle)}>Se connecter avec Google</Button>;
   const apple = appleSignInEnabled && (
     <AppleAuthentication.AppleAuthenticationButton
       key="apple"
