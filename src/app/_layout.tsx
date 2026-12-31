@@ -12,13 +12,14 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
 import { useUnistyles } from 'react-native-unistyles';
 
+import { AuthProvider, useAuth } from '@/auth';
 import { queryClient } from '@/query-client';
 import { StateProvider } from '@/state';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const { theme, rt } = useUnistyles();
+  const { rt } = useUnistyles();
   const [fontsLoaded] = useFonts({
     Fredoka_600SemiBold,
     AtkinsonHyperlegibleNext_400Regular,
@@ -35,10 +36,6 @@ export default function RootLayout() {
     ]);
   }, []);
 
-  useEffect(() => {
-    if (fontsLoaded) SplashScreen.hideAsync();
-  }, [fontsLoaded]);
-
   if (!fontsLoaded) return null;
 
   return (
@@ -46,11 +43,40 @@ export default function RootLayout() {
     <ThemeProvider value={rt.colorScheme === 'light' ? DefaultTheme : DarkTheme}>
       <StatusBar style="auto" />
       <QueryClientProvider client={queryClient}>
-      <StateProvider>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.screen } }} />
-      </StateProvider>
+        <AuthProvider>
+          <StateProvider>
+            <Navigator />
+          </StateProvider>
+        </AuthProvider>
       </QueryClientProvider>
     </ThemeProvider>
     </GestureHandlerRootView>
+  );
+}
+
+// Screens that need a signed-in user. Everything else (welcome, onboarding questions, account) is public.
+const PRIVATE_SCREENS = [
+  '(tabs)', 'photo', 'invite', 'invitation-sent', 'connected', 'notifications', 'hello', 'hello-send', 'hello-sent', 'hello-received',
+  'date-type', 'date-name', 'date-when', 'date-edit', 'date-success', 'date-received', 'daily-question',
+  'settings', 'settings-name', 'settings-photo', 'settings-leave', 'settings-end',
+];
+
+function Navigator() {
+  const { session, ready } = useAuth();
+  const { theme } = useUnistyles();
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.screen } }}>
+      <Stack.Protected guard={!!session}>
+        {PRIVATE_SCREENS.map((name) => (
+          <Stack.Screen key={name} name={name} />
+        ))}
+      </Stack.Protected>
+    </Stack>
   );
 }
