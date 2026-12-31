@@ -1,13 +1,14 @@
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Bouton } from '@/components/honey-ui';
+import { Button } from '@/components/honey-ui';
 
-export default function Bienvenue() {
+export default function Welcome() {
   return (
     <View style={styles.ecran}>
-      <View style={styles.photo} />
+      <Image source={require('../../assets/images/welcome-couple.jpg')} contentFit="cover" accessibilityLabel="Un couple enlacé en contre-jour" style={styles.photo} />
       <View style={styles.voile} />
       <View style={styles.contenu}>
         <View style={{ flex: 1 }} />
@@ -15,13 +16,13 @@ export default function Bienvenue() {
         <Text style={styles.accroche}>Un peu plus proches, chaque jour.</Text>
         <View style={{ height: 40 }} />
         <View style={styles.actions}>
-          <Bouton onPress={() => router.push('/prenom')}>Commencer maintenant</Bouton>
-          <Bouton variante="secondaire" onPress={() => router.push('/rejoindre')}>
+          <Button onPress={() => router.push('/first-name')}>Commencer maintenant</Button>
+          <Button variante="secondaire" onPress={() => router.push('/join')}>
             J’ai le code de mon partenaire
-          </Bouton>
+          </Button>
           <View style={styles.connexion}>
             <Text style={styles.accroche16}>Tu as déjà un compte ?</Text>
-            <Text accessibilityRole="link" onPress={() => router.replace('/accueil')} style={styles.lien}>
+            <Text accessibilityRole="link" onPress={() => router.replace('/home')} style={styles.lien}>
               Se connecter
             </Text>
           </View>
@@ -33,8 +34,8 @@ export default function Bienvenue() {
 
 const styles = StyleSheet.create((theme, rt) => ({
   ecran: { flex: 1, backgroundColor: theme.colors.ecran },
-  // Dégradé de la photo de couple (à remplacer par l'image)
-  photo: { ...StyleSheet.absoluteFillObject, experimental_backgroundImage: 'linear-gradient(180deg, #FFC24D, #E87080)' },
+  // Photo en entier (2:3), calée en haut ; le voile la fond dans la couleur d'écran
+  photo: { position: 'absolute', top: 0, left: 0, right: 0, aspectRatio: 2 / 3 },
   // Voile de lisibilité : transparent en haut, couleur d'écran en bas
   voile: {
     ...StyleSheet.absoluteFillObject,
