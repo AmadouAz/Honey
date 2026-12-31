@@ -37,7 +37,7 @@ export default function Invite() {
             }}>
             Envoyer par WhatsApp
           </Button>
-          <TextLink onPress={() => router.replace('/home')}>Plus tard</TextLink>
+          <TextLink onPress={() => router.push('/invitation-pending')}>Plus tard</TextLink>
         </>
       }>
       <H1>Invite {love}</H1>
