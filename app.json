@@ -8,7 +8,8 @@
     "scheme": "coupleapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.belou.honey"
+      "bundleIdentifier": "com.belou.honey",
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -34,6 +35,7 @@
         }
       ],
       "react-native-edge-to-edge",
+      "expo-apple-authentication",
       [
         "@react-native-google-signin/google-signin",
         {
