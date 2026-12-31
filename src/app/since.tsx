@@ -6,13 +6,13 @@ import { Body, H1, Page } from '@/components/page';
 import { dateFr, isoFromFr, useAppState } from '@/state';
 
 export default function Since() {
-  const { since, uppercase } = useAppState();
+  const { since, update } = useAppState();
   const [value, setValue] = useState(dateFr(since));
   const [error, setError] = useState<string>();
   const proceed = () => {
     const iso = isoFromFr(value);
     if (!iso) return setError('Entre une date au format jj/mm/aaaa');
-    uppercase({ since: iso });
+    update({ since: iso });
     router.push('/question');
   };
   return (

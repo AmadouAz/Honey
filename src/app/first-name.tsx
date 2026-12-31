@@ -6,12 +6,12 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function FirstName() {
-  const { firstName, uppercase } = useAppState();
+  const { firstName, update } = useAppState();
   const [value, setValue] = useState(firstName);
   const [error, setError] = useState<string>();
   const proceed = () => {
     if (!value.trim()) return setError('Entre ton prénom pour continuer');
-    uppercase({ firstName: value.trim() });
+    update({ firstName: value.trim() });
     router.push('/love');
   };
   return (

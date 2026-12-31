@@ -7,7 +7,7 @@ import { Body, H1, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function DateName() {
-  const { draft, uppercase, love } = useAppState();
+  const { draft, update, love } = useAppState();
   const name = draft.name ?? '';
   const ideas = ['Notre anniversaire', 'Mon anniversaire', `Anniversaire de ${love}`];
   return (
@@ -23,11 +23,11 @@ export default function DateName() {
       }>
       <H1>Comment l’appeler ?</H1>
       <Body>Un nom que vous reconnaîtrez tout de suite.</Body>
-      <Field label="Nom de la date" value={name} onChangeText={(t) => uppercase({ draft: { ...draft, name: t } })} placeholder="Notre anniversaire" />
+      <Field label="Nom de la date" value={name} onChangeText={(t) => update({ draft: { ...draft, name: t } })} placeholder="Notre anniversaire" />
       <Text style={styles.label}>Des idées</Text>
       <View style={styles.badges}>
         {ideas.map((i) => (
-          <Badge key={i} chosen={name === i} onPress={() => uppercase({ draft: { ...draft, name: i } })}>
+          <Badge key={i} chosen={name === i} onPress={() => update({ draft: { ...draft, name: i } })}>
             {i}
           </Badge>
         ))}

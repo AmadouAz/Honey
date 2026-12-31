@@ -7,9 +7,9 @@ import { Illus } from '@/components/page';
 import { useAppState } from '@/state';
 
 export function usePhotoPicker() {
-  const { uppercase } = useAppState();
+  const { update } = useAppState();
   const keep = (r: ImagePicker.ImagePickerResult) => {
-    if (!r.canceled) uppercase({ photo: r.assets[0].uri });
+    if (!r.canceled) update({ photo: r.assets[0].uri });
     return !r.canceled;
   };
   return {

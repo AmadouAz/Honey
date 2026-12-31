@@ -28,7 +28,7 @@ type AppState = {
   hellos: HelloMessage[];
   /** date being created or edited */
   draft: Partial<ImportantDate>;
-  uppercase: (p: Partial<Omit<AppState, 'maj' | 'ajouterDate' | 'retirerDate' | 'ajouterCoucou'>>) => void;
+  update: (p: Partial<Omit<AppState, 'update' | 'addDate' | 'removeDate' | 'addHello'>>) => void;
   addDate: (d: ImportantDate) => void;
   removeDate: (id: string) => void;
   addHello: (c: HelloMessage) => void;
@@ -60,7 +60,7 @@ export function StateProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppState>(
     () => ({
       ...appState,
-      uppercase: (p) => setAppState((e) => ({ ...e, ...p })),
+      update: (p) => setAppState((e) => ({ ...e, ...p })),
       addDate: (d) => setAppState((e) => ({ ...e, dates: [...e.dates.filter((x) => x.id !== d.id), d], draft: {} })),
       removeDate: (id) => setAppState((e) => ({ ...e, dates: e.dates.filter((x) => x.id !== id), draft: {} })),
       addHello: (c) => setAppState((e) => ({ ...e, hellos: [c, ...e.hellos] })),
@@ -72,7 +72,7 @@ export function StateProvider({ children }: { children: ReactNode }) {
 
 export function useAppState() {
   const e = useContext(StateContext);
-  if (!e) throw new Error('useAppState hors StateProvider');
+  if (!e) throw new Error('useAppState must be used inside StateProvider');
   return e;
 }
 

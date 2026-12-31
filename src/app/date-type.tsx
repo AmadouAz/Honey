@@ -7,9 +7,9 @@ import { Body, H1, Page } from '@/components/page';
 import { DATE_TYPES, useAppState } from '@/state';
 
 export default function DateType() {
-  const { draft, uppercase } = useAppState();
+  const { draft, update } = useAppState();
   const type = draft.type ?? 'anniversaire';
-  const choose = (t: (typeof DATE_TYPES)[number]) => uppercase({ draft: { ...draft, type: t.id, emoji: t.emoji, name: draft.name ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.name) } });
+  const choose = (t: (typeof DATE_TYPES)[number]) => update({ draft: { ...draft, type: t.id, emoji: t.emoji, name: draft.name ?? (t.id === 'anniversaire' ? 'Notre anniversaire' : t.name) } });
   return (
     <Page step={[1, 3]} footer={<Button onPress={() => router.push('/date-name')}>Continuer</Button>}>
       <H1>Quel type de date ?</H1>

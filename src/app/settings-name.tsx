@@ -6,12 +6,12 @@ import { Body, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function SettingsName() {
-  const { firstName, love, uppercase } = useAppState();
+  const { firstName, love, update } = useAppState();
   const [value, setValue] = useState(firstName);
   const [error, setError] = useState<string>();
   const save = () => {
     if (!value.trim()) return setError('Entre ton prénom pour continuer');
-    uppercase({ firstName: value.trim() });
+    update({ firstName: value.trim() });
     router.back();
   };
   return (
