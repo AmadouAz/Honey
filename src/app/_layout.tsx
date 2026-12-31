@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { AuthProvider, useAuth } from '@/auth';
+import { registerPushToken } from '@/notifications';
 import { queryClient } from '@/query-client';
 import { StateProvider } from '@/state';
 
@@ -56,7 +57,7 @@ export default function RootLayout() {
 
 // Screens that need a signed-in user. Everything else (welcome, onboarding questions, account) is public.
 const PRIVATE_SCREENS = [
-  '(tabs)', 'photo', 'invite', 'invitation-sent', 'connected', 'notifications', 'hello', 'hello-send', 'hello-sent', 'hello-received',
+  '(tabs)', 'photo', 'invite', 'invitation-sent', 'invitation-pending', 'connected', 'notifications', 'hello', 'hello-send', 'hello-sent', 'hello-received',
   'date-type', 'date-name', 'date-when', 'date-edit', 'date-success', 'date-received', 'daily-question',
   'settings', 'settings-name', 'settings-photo', 'photo-crop', 'settings-leave', 'settings-end',
 ];
@@ -68,6 +69,11 @@ function Navigator() {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
+
+  // Keeps the saved push token fresh for people who already allowed notifications.
+  useEffect(() => {
+    if (session) void registerPushToken();
+  }, [session]);
 
   if (!ready) return null;
   return (
