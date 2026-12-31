@@ -17,7 +17,7 @@ export default function SignIn() {
           <Text style={styles.mentions}>En continuant, tu acceptes les conditions d’utilisation et la politique de confidentialité.</Text>
         </>
       }>
-      <Illus name="twoHearts" size={150} />
+      <Illus name="hearts" size={150} />
       <H1 center>Contents de te revoir</H1>
       <Body center>Connecte-toi pour retrouver votre espace et vos petits mots doux.</Body>
     </Page>
