@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
 
 import { Button, TextLink } from '@/components/honey-ui';
+import { useFlow } from '@/flow';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { askForNotifications } from '@/notifications';
 import { useAppState } from '@/state';
@@ -8,7 +8,8 @@ import { useAppState } from '@/state';
 /** Shown when the user skips the invitation ("Plus tard"): same notification ask as invitation-sent. */
 export default function InvitationPending() {
   const { love } = useAppState();
-  const end = () => router.replace('/home');
+  const { send } = useFlow();
+  const end = () => send({ type: 'DONE' });
   const allow = async () => {
     await askForNotifications();
     end();

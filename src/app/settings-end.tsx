@@ -1,23 +1,17 @@
-import { router } from 'expo-router';
-
 import { Button } from '@/components/honey-ui';
+import { useFlow } from '@/flow';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { useAppState } from '@/state';
 
 export default function End() {
   const { love } = useAppState();
+  const { send } = useFlow();
   return (
     <Page
       back={false}
       center
       footer={
-        <Button
-          onPress={() => {
-            router.dismissAll();
-            router.replace('/');
-          }}>
-          Revenir au début
-        </Button>
+        <Button onPress={() => send({ type: 'RELATION_ENDED' })}>Revenir au début</Button>
       }>
       <Illus name="brokenHeart" size={140} />
       <H1 center>C’est fini pour vous deux</H1>

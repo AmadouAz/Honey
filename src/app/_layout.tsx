@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useUnistyles } from 'react-native-unistyles';
 
 import { AuthProvider, useAuth } from '@/auth';
+import { FlowProvider } from '@/flow';
 import { registerPushToken } from '@/notifications';
 import { queryClient } from '@/query-client';
 import { StateProvider } from '@/state';
@@ -46,7 +47,9 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <StateProvider>
-            <Navigator />
+            <FlowProvider>
+              <Navigator />
+            </FlowProvider>
           </StateProvider>
         </AuthProvider>
       </QueryClientProvider>

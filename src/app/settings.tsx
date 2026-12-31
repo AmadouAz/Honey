@@ -45,8 +45,6 @@ export default function Settings() {
             onPress={async () => {
               setSheet(false);
               await signOut();
-              router.dismissAll();
-              router.replace('/');
             }}>
             Se déconnecter
           </Button>

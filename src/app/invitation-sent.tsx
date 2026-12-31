@@ -1,13 +1,14 @@
-import { router } from 'expo-router';
 
 import { Button, TextLink } from '@/components/honey-ui';
+import { useFlow } from '@/flow';
 import { Body, H1, Illus, Page } from '@/components/page';
 import { askForNotifications } from '@/notifications';
 import { useAppState } from '@/state';
 
 export default function InvitationSent() {
   const { love } = useAppState();
-  const end = () => router.replace('/home');
+  const { send } = useFlow();
+  const end = () => send({ type: 'DONE' });
   const allow = async () => {
     await askForNotifications();
     end();

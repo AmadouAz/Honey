@@ -10,7 +10,7 @@ import { useAppState } from '@/state';
 export default function Account() {
   const { love, joinCode } = useAppState();
   const { session } = useAuth();
-  const { buttons, busy, error, setError, run, finish } = useSignIn({ createCouple: true });
+  const { buttons, busy, error, run, finish } = useSignIn({ createCouple: true });
 
   return (
     <Page
@@ -19,7 +19,7 @@ export default function Account() {
       footer={
         <>
           {session ? (
-            <Button inactive={busy} onPress={() => run(async () => void setError(await finish()))}>Continuer</Button>
+            <Button inactive={busy} onPress={() => run(async () => void finish())}>Continuer</Button>
           ) : (
             buttons
           )}
